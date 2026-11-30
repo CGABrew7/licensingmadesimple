@@ -858,7 +858,7 @@ function buildLendingIntro(): LendingIntro {
       { href: "#states", label: "All states" },
       { href: "#faq", label: "FAQ" },
     ],
-    answerHeading: "Online consumer loans in 10 most populous states",
+    answerHeading: "Online consumer loans in the 10 most populous states",
     answerRows: [
       {
         stateName: "California",
