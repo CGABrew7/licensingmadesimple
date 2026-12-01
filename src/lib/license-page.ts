@@ -130,7 +130,7 @@ export function buildLicensePage(state: StateRecord, type: LicenseType, fact: St
   const nearby = (neighbors[state.slug] ?? [])
     .map((slug) => getState(slug))
     .filter((item): item is StateRecord => Boolean(item));
-  const lastVerified = verified?.lastVerified || (chart ? "2026-10-13" : "");
+  const lastVerified = verified?.lastVerified || fact.lastVerified || (chart ? "2026-10-13" : "");
 
   return {
     fee: filled(verified?.fee) ?? filled(chart?.fee) ?? variesCell(fact, chartSources),

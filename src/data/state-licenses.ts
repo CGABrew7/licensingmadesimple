@@ -18,6 +18,7 @@ export interface StateLicenseFact {
   description?: string;
   h1?: string;
   lead?: string;
+  lastVerified?: string;
 }
 
 interface FactInput {
@@ -34,6 +35,7 @@ interface FactInput {
   description?: string;
   h1?: string;
   lead?: string;
+  lastVerified?: string;
 }
 
 const NMLS = { label: "NMLS Resource Center", url: "https://mortgage.nationwidelicensingsystem.org/" };
@@ -56,19 +58,21 @@ function fact(input: FactInput): StateLicenseFact {
     description: input.description,
     h1: input.h1,
     lead: input.lead,
+    lastVerified: input.lastVerified,
   };
 }
 
 const collection: Record<string, StateLicenseFact> = {
   alabama: fact({
     required: true,
-    licenseName: "Collection Service License",
-    agencyName: "Alabama Collection Service Board",
-    agencyUrl: "https://www.revenue.alabama.gov/",
+    licenseName: "Collection Agency Privilege License",
+    agencyName: "Alabama Department of Revenue",
+    agencyUrl: "https://www.revenue.alabama.gov/wp-content/uploads/2022/12/Handbook-of-Privilege-Store-Licenses.pdf",
     filing: "state-portal",
-    whoNeeds: "A business that collects claims owed to others in Alabama generally needs a collection-service license from the Collection Service Board. First-party recovery of a company’s own accounts is often outside that license; third-party agencies are the core of the statute.",
-    path: "Apply to the Collection Service Board (housed with the Department of Revenue). This is a state-board filing, not an NMLS mortgage-style license. Designate an Alabama registered agent if you are out of state.",
+    whoNeeds: "A collection agency that employs agents in Alabama to solicit claims for collection pays a state and county privilege license under Ala. Code 40-12-80. The Department of Revenue handbook says an out-of-state agency that collects only by letter or phone and has no agents in Alabama does not need it.",
+    path: "Buy the license from the county probate judge or license commissioner for each place of business. It is a Department of Revenue privilege license, not an NMLS filing.",
     extraSources: [FDCPA],
+    lastVerified: "2026-12-01",
   }),
   alaska: fact({
     required: true,
@@ -155,9 +159,9 @@ const collection: Record<string, StateLicenseFact> = {
     licenseName: "Consumer Collection Agency Registration",
     agencyName: "Florida Office of Financial Regulation",
     agencyUrl: "https://flofr.gov/",
-    filing: "nmls-or-state",
-    whoNeeds: "Businesses that collect consumer debts from Florida residents generally must register with OFR as a consumer collection agency. Out-of-state agencies that call or write Florida consumers are typically in scope.",
-    path: "Register with the Office of Financial Regulation. Use OFR’s current collection-agency page to see whether the filing is on NMLS or the state portal.",
+    filing: "state-portal",
+    whoNeeds: "A business that collects consumer debts in Florida must register with OFR as a consumer collection agency before it does business, unless an exemption in Fla. Stat. 559.553(3) applies. An out-of-state collector that only contacts Florida debtors from outside Florida is exempt unless it solicits accounts from creditors with a Florida office.",
+    path: "Register with the Office of Financial Regulation through its online REAL system.",
     extraSources: [FDCPA],
   }),
   georgia: fact({
@@ -452,13 +456,14 @@ const collection: Record<string, StateLicenseFact> = {
   }),
   "rhode-island": fact({
     required: true,
-    licenseName: "Debt Collector License",
+    licenseName: "Debt Collector Registration",
     agencyName: "Rhode Island Department of Business Regulation",
-    agencyUrl: "https://dbr.ri.gov/",
-    filing: "nmls-or-state",
-    whoNeeds: "Debt collectors that collect from Rhode Island residents generally need a DBR license.",
-    path: "File with the Department of Business Regulation, Banking Division, using the current checklist.",
+    agencyUrl: "https://dbr.ri.gov/banking-securities-and-charitable-organizations/banking/all-other-licensees",
+    filing: "nmls",
+    whoNeeds: "A debt collector must register with DBR before collecting in Rhode Island (R.I. Gen. Laws 19-14.9-12). An out-of-state collector is exempt when it collects for an out-of-state creditor on a debt incurred out of state and only uses phone, fax, or mail.",
+    path: "Apply through NMLS. DBR lists Debt Collector Registration among the filings that must go through NMLS.",
     extraSources: [FDCPA],
+    lastVerified: "2026-12-01",
   }),
   "south-carolina": fact({
     required: false,
@@ -664,7 +669,16 @@ const lending: Record<string, StateLicenseFact> = {
   michigan: lendingFact("michigan", "Regulatory loan license", "Michigan Department of Insurance and Financial Services", "https://www.michigan.gov/difs", "nmls", "File the regulatory-loan authority on NMLS through DIFS."),
   minnesota: lendingFact("minnesota", "Regulated loan license", "Minnesota Department of Commerce", "https://mn.gov/commerce/", "nmls", "Request the regulated-loan license on NMLS."),
   mississippi: lendingFact("mississippi", "Consumer-finance / small-loan license", "Mississippi Department of Banking and Consumer Finance", "https://dbcf.ms.gov/", "nmls-or-state", "File with DBCF using its current checklist."),
-  missouri: lendingFact("missouri", "Consumer-installment / small-loan license", "Missouri Division of Finance", "https://finance.mo.gov/", "nmls-or-state", "Apply through the Division of Finance."),
+  missouri: fact({
+    required: true,
+    licenseName: "Consumer-installment / small-loan license",
+    agencyName: "Missouri Division of Finance",
+    agencyUrl: "https://finance.mo.gov/",
+    filing: "nmls-or-state",
+    whoNeeds: "A consumer installment lender needs a license from the Missouri Division of Finance under Section 408.510 RSMo, and the Division's consumer installment lender page lists a Bond Form and a Letter of Credit Form. Banks and credit unions lending under a charter are usually exempt. Commercial-purpose loans often sit outside the consumer statute. Confirm before you treat a business loan as unlicensed.",
+    path: "Apply through the Division of Finance. File in Missouri because the borrower lives there, not because your office does.",
+    lastVerified: "2026-12-01",
+  }),
   montana: lendingFact("montana", "Consumer loan license", "Montana Division of Banking and Financial Institutions", "https://banking.mt.gov/", "nmls-or-state", "File with the Division of Banking and Financial Institutions."),
   nebraska: lendingFact("nebraska", "Installment loan license", "Nebraska Department of Banking and Finance", "https://ndbf.nebraska.gov/", "nmls-or-state", "File with the Department of Banking and Finance."),
   nevada: lendingFact("nevada", "High-interest / installment / title-loan license (confirm category)", "Nevada Financial Institutions Division", "https://fid.nv.gov/", "nmls", "Nevada splits products across several FID licenses. Map the product on the FID NMLS checklist. Mortgage lending files with the Division of Mortgage Lending instead."),
@@ -677,9 +691,14 @@ const lending: Record<string, StateLicenseFact> = {
     agencyName: "New York State Department of Financial Services",
     agencyUrl: "https://www.dfs.ny.gov/",
     filing: "nmls",
-    whoNeeds: "A company that makes loans of $25,000 or less to individuals at more than 16 percent interest generally needs a New York licensed-lender authority from DFS. Other products (sales finance, budget planners, commercial finance disclosure) have their own DFS categories. Banks and credit unions lending under a charter are typically exempt.",
-    path: "Request the licensed-lender (or the matching DFS) authority on NMLS. The 16 percent / $25,000 line is a statutory trigger. Read the current Banking Law text before you rely on an exemption.",
-    extraSources: [{ label: "NYDFS banking and non-depository", url: "https://www.dfs.ny.gov/" }],
+    whoNeeds: "Banking Law Section 340 requires a Licensed Lender license before a company makes loans of $25,000 or less to an individual for personal, family, household, or investment purposes at a rate above what an unlicensed lender may charge, and Banking Law Section 14-a sets that rate at 16 percent a year. Other products (sales finance, budget planners, commercial finance disclosure) have their own DFS categories. Banks and credit unions lending under a charter are typically exempt.",
+    path: "DFS manages the Licensed Lender license on NMLS. Read the current Banking Law text before you rely on an exemption.",
+    extraSources: [
+      { label: "NYDFS banking and non-depository", url: "https://www.dfs.ny.gov/" },
+      { label: "New York DFS Licensed Lender license", url: "https://www.dfs.ny.gov/apps_and_licensing/licensed_lenders" },
+      { label: "Banking Law Section 14-a", url: "https://www.nysenate.gov/legislation/laws/BNK/14-A" },
+    ],
+    lastVerified: "2026-12-01",
   }),
   "north-carolina": lendingFact(
     "north-carolina",

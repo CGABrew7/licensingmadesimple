@@ -269,14 +269,14 @@ const missouriLending = citedAgency(
 const alabamaCollection = citedAgency(
   "alabama",
   "collection",
-  "Alabama Collection Service Board",
-  "https://www.revenue.alabama.gov/",
+  "Alabama Department of Revenue",
+  "https://www.revenue.alabama.gov/wp-content/uploads/2022/12/Handbook-of-Privilege-Store-Licenses.pdf",
 );
 const rhodeIslandCollection = citedAgency(
   "rhode-island",
   "collection",
   "Rhode Island Department of Business Regulation",
-  "https://dbr.ri.gov/",
+  "https://dbr.ri.gov/banking-securities-and-charitable-organizations/banking/all-other-licensees",
 );
 
 function bondCloser(lawPhrase: string, lawHref: string): CopyBlock {
@@ -1171,7 +1171,7 @@ const pages: StrikingPage[] = [
     faqsInQuestions: true,
     paragraphs: [
       {
-        text: `The Florida filing on this page is the Consumer Collection Agency Registration. Businesses that collect consumer debts from Florida residents generally must register with the ${floridaCollection.agencyName} as a consumer collection agency. Out-of-state agencies that call or write Florida consumers are typically in scope. Register with the Office of Financial Regulation. Use OFR's current collection-agency page to see whether the filing is on NMLS or the state portal. Fee, bond, and timeline say varies, see the regulator. This page last verified that table on October 13, 2026.`,
+        text: `The Florida filing on this page is the Consumer Collection Agency Registration. A business that collects consumer debts in Florida must register with the ${floridaCollection.agencyName} as a consumer collection agency before it does business, unless an exemption in Fla. Stat. 559.553(3) applies. An out-of-state collector that only contacts Florida debtors from outside Florida is exempt unless it solicits accounts from creditors with a Florida office. Register through OFR's online REAL system. Fee, bond, and timeline say varies, see the regulator. This page last verified that table on October 13, 2026.`,
         links: [{ phrase: floridaCollection.agencyName, href: floridaCollection.agencyUrl }],
       },
     ],
@@ -1188,7 +1188,7 @@ const pages: StrikingPage[] = [
     type: "lending",
     title: "New York Licensed Lender License",
     description:
-      "New York licensed-lender authority from DFS for loans of $25,000 or less at more than 16 percent. File on NMLS. Fee and bond cells say varies.",
+      "New York Licensed Lender license from DFS, needed for personal loans of $25,000 or less above 16 percent a year (Banking Law 340 and 14-a). File on NMLS.",
     h1: "New York Licensed Lender License",
     whoHeading: "Who needs this in New York",
     whereHeading: "Where to file",
@@ -1197,14 +1197,18 @@ const pages: StrikingPage[] = [
     faqsInQuestions: true,
     paragraphs: [
       {
-        text: `The New York license on this page is the Licensed Lender authority from the ${newYorkLending.agencyName}. A company that makes loans of $25,000 or less to individuals at more than 16 percent interest generally needs that authority. Other products (sales finance, budget planners, commercial finance disclosure) have their own DFS categories. Request the licensed-lender authority on NMLS. The 16 percent and $25,000 line is a statutory trigger on this page. Fee, bond, and timeline say varies, see the regulator.`,
-        links: [{ phrase: newYorkLending.agencyName, href: newYorkLending.agencyUrl }],
+        text: `The New York license on this page is the Licensed Lender authority from the ${newYorkLending.agencyName}. Banking Law Section 340 requires it before a company makes loans of $25,000 or less to an individual for personal, family, household, or investment purposes at a rate above what an unlicensed lender may charge, and Banking Law Section 14-a sets that rate at 16 percent a year. Other products (sales finance, budget planners, commercial finance disclosure) have their own DFS categories. DFS manages the Licensed Lender license on NMLS. Fee, bond, and timeline say varies, see the regulator.`,
+        links: [
+          { phrase: newYorkLending.agencyName, href: newYorkLending.agencyUrl },
+          { phrase: "Banking Law Section 340", href: "https://www.dfs.ny.gov/apps_and_licensing/licensed_lenders" },
+          { phrase: "Banking Law Section 14-a", href: "https://www.nysenate.gov/legislation/laws/BNK/14-A" },
+        ],
       },
     ],
     faqs: [
       {
         q: "What is the New York licensed lender license?",
-        a: `It is the Licensed Lender authority from the ${newYorkLending.agencyName}. A company that makes loans of $25,000 or less to individuals at more than 16 percent interest generally needs it. Request that authority on NMLS. Fee, bond, and timeline say varies, see the regulator.`,
+        a: `It is the Licensed Lender authority from the ${newYorkLending.agencyName}. Banking Law Section 340 requires it for loans of $25,000 or less to an individual for personal, family, household, or investment purposes at a rate above what an unlicensed lender may charge, which Banking Law Section 14-a sets at 16 percent a year. File on NMLS. Fee, bond, and timeline say varies, see the regulator.`,
       },
     ],
     inbounds: [],
@@ -1249,7 +1253,7 @@ const pages: StrikingPage[] = [
     faqsInQuestions: true,
     paragraphs: [
       {
-        text: `The Missouri consumer-installment license bond is the bond on the consumer-installment / small-loan license. That cell says varies, see the regulator. A company that makes consumer loans to Missouri residents generally needs this license from the ${missouriLending.agencyName} when the product, rate, or amount crosses the trigger on this page. Apply through the Division of Finance. The filing path on this page says NMLS or the state portal.`,
+        text: `The Missouri consumer-installment license bond is the bond on the consumer-installment / small-loan license. That cell says varies, see the regulator. A consumer installment lender needs a license from the ${missouriLending.agencyName} under Section 408.510 RSMo, and the Division's consumer installment lender page lists a Bond Form and a Letter of Credit Form. Apply through the Division of Finance.`,
         links: [{ phrase: missouriLending.agencyName, href: missouriLending.agencyUrl }],
       },
     ],
@@ -1264,25 +1268,25 @@ const pages: StrikingPage[] = [
   {
     state: "alabama",
     type: "collection",
-    title: "Alabama Collection Service License",
+    title: "Alabama Collection Agency Privilege License",
     description:
-      "Alabama collection service license from the Collection Service Board. State-board filing, not NMLS. Fee and bond cells say varies.",
-    h1: "Alabama Collection Service License",
+      "Alabama collection agency privilege license under Ala. Code 40-12-80, sold by the county probate judge. Not an NMLS filing. Fee cell says varies.",
+    h1: "Alabama Collection Agency Privilege License",
     whoHeading: "Who needs this in Alabama",
     whereHeading: "Where to file",
     placement: "under-h1",
-    sectionHeading: "Alabama Collection Service License",
+    sectionHeading: "Alabama Collection Agency Privilege License",
     faqsInQuestions: true,
     paragraphs: [
       {
-        text: `The Alabama collection service license is the Collection Service License from the ${alabamaCollection.agencyName}. A business that collects claims owed to others in Alabama generally needs it. First-party recovery of a company's own accounts is often outside that license. Apply to the Collection Service Board, housed with the Department of Revenue. This is a state-board filing, not an NMLS mortgage-style license. Designate an Alabama registered agent if you are out of state. Fee, bond, and timeline say varies, see the regulator.`,
+        text: `The Alabama filing on this page is the collection agency privilege license under Ala. Code 40-12-80, described in the ${alabamaCollection.agencyName} privilege license handbook. A collection agency that employs agents in Alabama to solicit claims for collection pays it for each place of business. The handbook says an out-of-state agency that collects only by letter or phone and has no agents in Alabama does not need it. Buy it from the county probate judge or license commissioner. It is not an NMLS filing. Fee, bond, and timeline say varies, see the regulator.`,
         links: [{ phrase: alabamaCollection.agencyName, href: alabamaCollection.agencyUrl }],
       },
     ],
     faqs: [
       {
-        q: "What is the Alabama collection service license?",
-        a: `It is the Collection Service License from the ${alabamaCollection.agencyName}. A business that collects claims owed to others in Alabama generally needs it. Apply to that board. This is a state-board filing, not an NMLS mortgage-style license. Fee, bond, and timeline say varies, see the regulator.`,
+        q: "What is the Alabama collection agency privilege license?",
+        a: `It is the privilege license under Ala. Code 40-12-80 that the ${alabamaCollection.agencyName} handbook covers. A collection agency that employs agents in Alabama to solicit claims for collection pays it for each place of business, bought from the county probate judge or license commissioner. It is not an NMLS filing. Fee, bond, and timeline say varies, see the regulator.`,
       },
     ],
     inbounds: [],
@@ -1290,25 +1294,25 @@ const pages: StrikingPage[] = [
   {
     state: "rhode-island",
     type: "collection",
-    title: "Rhode Island Debt Collector License",
+    title: "Rhode Island Debt Collector Registration",
     description:
-      "Rhode Island debt collector license from the Department of Business Regulation. Fee and bond cells say varies, see the regulator.",
-    h1: "Rhode Island Debt Collector License",
+      "Rhode Island debt collector registration with the Department of Business Regulation, filed through NMLS. Fee and bond cells say varies.",
+    h1: "Rhode Island Debt Collector Registration",
     whoHeading: "Who needs this in Rhode Island",
     whereHeading: "Where to file",
     placement: "under-h1",
-    sectionHeading: "Rhode Island Debt Collector License",
+    sectionHeading: "Rhode Island Debt Collector Registration",
     faqsInQuestions: true,
     paragraphs: [
       {
-        text: `The Rhode Island debt collector license is the Debt Collector License from the ${rhodeIslandCollection.agencyName}. Debt collectors that collect from Rhode Island residents generally need a DBR license. File with the Department of Business Regulation, Banking Division, using the current checklist. The filing path on this page says NMLS or the state portal. Fee, bond, and timeline say varies, see the regulator.`,
+        text: `The Rhode Island filing on this page is the Debt Collector Registration with the ${rhodeIslandCollection.agencyName}. A debt collector must register before collecting in Rhode Island (R.I. Gen. Laws 19-14.9-12). An out-of-state collector is exempt when it collects for an out-of-state creditor on a debt incurred out of state and only uses phone, fax, or mail. DBR lists Debt Collector Registration among the filings that must go through NMLS. Fee, bond, and timeline say varies, see the regulator.`,
         links: [{ phrase: rhodeIslandCollection.agencyName, href: rhodeIslandCollection.agencyUrl }],
       },
     ],
     faqs: [
       {
-        q: "What is the Rhode Island debt collector license?",
-        a: `It is the Debt Collector License from the ${rhodeIslandCollection.agencyName}. Debt collectors that collect from Rhode Island residents generally need a DBR license. File with the Banking Division. Fee, bond, and timeline say varies, see the regulator.`,
+        q: "What is Rhode Island debt collector registration?",
+        a: `It is the Debt Collector Registration with the ${rhodeIslandCollection.agencyName}. A debt collector must register before collecting in Rhode Island (R.I. Gen. Laws 19-14.9-12), and the filing goes through NMLS. Fee, bond, and timeline say varies, see the regulator.`,
       },
     ],
     inbounds: [],
@@ -1445,18 +1449,16 @@ const arkansasNmls = pages.find((page) => page.state === "arkansas")?.inbounds.s
 if (arkansasNmls) throw new Error("Arkansas collection must not be linked as an NMLS filing");
 
 const VARIES_CELL = "Varies, see regulator";
-const datedLicenseTables: [string, LicenseSlug][] = [
-  ["florida", "collection"],
-  ["tennessee", "collection"],
-];
-const undatedLicenseTables: [string, LicenseSlug][] = [
-  ["new-york", "lending"],
-  ["missouri", "lending"],
-  ["alabama", "collection"],
-  ["rhode-island", "collection"],
+const datedLicenseTables: [string, LicenseSlug, string][] = [
+  ["florida", "collection", "October 13, 2026"],
+  ["tennessee", "collection", "October 13, 2026"],
+  ["new-york", "lending", "December 1, 2026"],
+  ["missouri", "lending", "December 1, 2026"],
+  ["alabama", "collection", "December 1, 2026"],
+  ["rhode-island", "collection", "December 1, 2026"],
 ];
 
-for (const [state, type] of [...datedLicenseTables, ...undatedLicenseTables]) {
+for (const [state, type, expectedDate] of datedLicenseTables) {
   const stateRecord = getState(state);
   const typeRecord = getLicenseType(type);
   if (!stateRecord || !typeRecord) throw new Error(`Missing route for ${state} ${type}`);
@@ -1490,13 +1492,8 @@ for (const [state, type] of [...datedLicenseTables, ...undatedLicenseTables]) {
   if ((state === "new-york" || state === "missouri") && /consumer lender/i.test(copy)) {
     throw new Error(`${state} ${type} adds the phrase consumer lender`);
   }
-  const expectsDate = datedLicenseTables.some(([datedState, datedType]) => datedState === state && datedType === type);
-  if (expectsDate) {
-    if (model.lastVerifiedLabel !== "October 13, 2026") {
-      throw new Error(`${state} ${type} last verified label is no longer October 13, 2026`);
-    }
-  } else if (model.lastVerifiedLabel || /\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\b|\b20\d{2}\b/.test(copy)) {
-    throw new Error(`${state} ${type} invents a verification date`);
+  if (model.lastVerifiedLabel !== expectedDate) {
+    throw new Error(`${state} ${type} last verified label is no longer ${expectedDate}`);
   }
 }
 
