@@ -535,7 +535,7 @@ const pages: StrikingPage[] = [
     type: "collection",
     title: "Arkansas collection agency license",
     description:
-      "Arkansas collection agency license from the State Board of Collection Agencies. The license fee is $125 and the surety bond starts at $10,000.",
+      "Arkansas collection agency license from the State Board of Collection Agencies. The license fee is $125, and the surety bond starts at $10,000.",
     h1: "Arkansas collection agency license",
     whoHeading: "Who needs an Arkansas collection agency license",
     whereHeading: "Where to file the Arkansas collection license",

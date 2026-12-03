@@ -102,7 +102,7 @@ const collection: Record<string, StateLicenseFact> = {
       FDCPA,
       { label: "Arkansas State Board of Collection Agencies, licensing forms", url: "https://labor.arkansas.gov/licensing/arkansas-state-board-of-collection-agencies/licensing-forms-for-collection-agencies/" },
     ],
-    lead: "An Arkansas collection agency license is required if the agency is located in Arkansas or contacts debtors in Arkansas. As of December 2026 the license fee is $125 and the surety bond starts at $10,000.",
+    lead: "An Arkansas collection agency license is required if the agency is located in Arkansas or contacts debtors in Arkansas. As of December 2026 the license fee is $125, and the surety bond starts at $10,000.",
   }),
   california: fact({
     required: true,
@@ -729,7 +729,7 @@ const lending: Record<string, StateLicenseFact> = {
       { label: "North Dakota Department of Financial Institutions, non-depository FAQ", url: "https://www.nd.gov/dfi/about-dfi/non-depository/frequently-asked-questions-non-depository" },
       { label: "North Dakota Century Code chapter 13-04.1", url: "https://ndlegis.gov/cencode/t13c04-1.pdf" },
     ],
-    lead: "North Dakota's consumer lending license is the money broker license. It covers consumer and commercial lending when the borrower lives in North Dakota. As of December 2026 the application fee is $400 and the annual license fee is $400.",
+    lead: "North Dakota's consumer lending license is the money broker license. It covers consumer and commercial lending when the borrower lives in North Dakota. As of December 2026 the application fee is $400, and the annual license fee is $400.",
   }),
   ohio: lendingFact("ohio", "General loan / short-term loan license (confirm category)", "Ohio Division of Financial Institutions", "https://com.ohio.gov/divisions-and-programs/financial-institutions", "nmls", "Ohio splits several consumer-credit licenses. File the category that matches the product on NMLS."),
   oklahoma: lendingFact("oklahoma", "Supervised lender license", "Oklahoma Department of Consumer Credit", "https://www.ok.gov/okdocc/", "nmls", "File with the Department of Consumer Credit on NMLS. Money transmission is a Banking Department filing."),

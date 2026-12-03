@@ -1075,7 +1075,7 @@ export const verifiedRequirements: Partial<Record<`${string}/${LicenseSlug}`, Ve
     lastVerified: "2026-12-03",
     title: "Arkansas collection agency license",
     description:
-      "Arkansas collection agency license from the State Board of Collection Agencies. The license fee is $125 and the surety bond starts at $10,000.",
+      "Arkansas collection agency license from the State Board of Collection Agencies. The license fee is $125, and the surety bond starts at $10,000.",
     h1: "Arkansas collection agency license",
     related: [
       { href: "/directory/collection", anchor: "Licensed debt collectors by state" },
@@ -1232,7 +1232,7 @@ export const verifiedRequirements: Partial<Record<`${string}/${LicenseSlug}`, Ve
       sources: [ND_CODE],
     },
     timeline: {
-      value: "The Department says the renewal period begins November 1 and closes December 31. NDCC 13-04.1-05 says the license expires December 31 and the renewal application must be submitted 30 days before expiration, with the annual fees. A delinquent renewal can add a $50 fee. The FAQ does not state an application review-day count.",
+      value: "The Department says the renewal period begins November 1 and closes December 31. NDCC 13-04.1-05 says the license expires December 31, and the renewal application must be submitted 30 days before expiration, with the annual fees. A delinquent renewal can add a $50 fee. The FAQ does not state an application review-day count.",
       sources: [ND_FAQ, ND_CODE],
     },
     sections: [
@@ -1247,7 +1247,7 @@ export const verifiedRequirements: Partial<Record<`${string}/${LicenseSlug}`, Ve
     faqs: [
       {
         q: "What is the North Dakota consumer lending license?",
-        a: "It is the money broker license issued by the Department of Financial Institutions and filed on NMLS. It applies when the borrower lives in North Dakota. As of December 2026 the investigation fee is $400 and the annual license fee is $400.",
+        a: "It is the money broker license issued by the Department of Financial Institutions and filed on NMLS. It applies when the borrower lives in North Dakota. As of December 2026 the investigation fee is $400, and the annual license fee is $400.",
       },
       {
         q: "Does North Dakota have a consumer finance license?",
@@ -1281,7 +1281,7 @@ export const verifiedRequirements: Partial<Record<`${string}/${LicenseSlug}`, Ve
       },
       {
         name: "Renew before the license expires",
-        text: "The Department's renewal window is November 1 through December 31. The statute says the license expires December 31 and the renewal is due 30 days before that date.",
+        text: "The Department's renewal window is November 1 through December 31. The statute says the license expires December 31, and the renewal is due 30 days before that date.",
       },
     ],
   },
@@ -1321,7 +1321,7 @@ export const verifiedRequirements: Partial<Record<`${string}/${LicenseSlug}`, Ve
     faqs: [
       {
         q: "What is a Louisiana consumer lending license?",
-        a: "It is the licensed lender consumer loan license from the Office of Financial Institutions, filed on NMLS. As of December 2026 the application fee is $650 and the annual renewal is $500 per location.",
+        a: "It is the licensed lender consumer loan license from the Office of Financial Institutions, filed on NMLS. As of December 2026 the application fee is $650, and the annual renewal is $500 per location.",
       },
       {
         q: "Is there a Louisiana consumer finance license?",
@@ -1337,7 +1337,7 @@ export const verifiedRequirements: Partial<Record<`${string}/${LicenseSlug}`, Ve
       },
       {
         q: "Does commercial lending need a Louisiana consumer loan license?",
-        a: "No. The Office says credit for business, commercial, or agricultural purposes is excluded from the Louisiana Consumer Credit Law and licensure is not required.",
+        a: "No. The Office says credit for business, commercial, or agricultural purposes is excluded from the Louisiana Consumer Credit Law, and licensure is not required.",
       },
       {
         q: "Where is the consumer lender license listed by state?",
