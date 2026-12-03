@@ -153,7 +153,7 @@ const MTL_LEADS: Record<string, string> = {
   wisconsin:
     "Wisconsin money transmission files with the Department of Financial Institutions on NMLS. The same department administers charitable-organization registration, which is not a money transmitter license.",
   wyoming:
-    "Wyoming money transmission files with the Division of Banking on NMLS. Collection agencies file with the Collection Agency Board, which does not issue the money transmitter license.",
+    "Wyoming money transmission files with the Division of Banking on NMLS under Wyoming Statute 40-22-103. Collection agencies file with the Collection Agency Board, which does not issue the money transmitter license. The state page states who needs the license and the statutory security device.",
 };
 
 const FEE_PATTERNS: RegExp[] = [
@@ -503,6 +503,15 @@ function collectionCited(stateSlug: string): string | undefined {
   if (stateSlug === "wyoming") {
     return "New agency license $500. New branch license $500. Agency renewal $150. Branch renewal $150. Surety bond $10,000, or a $10,000 cash deposit. Renewal on NMLS runs November 1 through December 1. Sources: Wyoming Collection Agency Board licensing rules, Chapter 2; Wyoming Statute 33-11-108.";
   }
+  if (stateSlug === "florida") {
+    return "Consumer collection agency registration, not a separate license title. Nonrefundable application fee $200. Renewal fee $200, filed October 1 to December 31. Section 559.555 does not require a surety bond. Sources: 2026 Florida Statutes section 559.555; Florida Office of Financial Regulation.";
+  }
+  if (stateSlug === "georgia") {
+    return "No statewide collection agency license and no collection agency fee or bond. The Department of Banking and Finance states that it does not regulate collection agencies, debt collectors, or other entities or individuals collecting debts. Source: Georgia Department of Banking and Finance, debt collection page, as of December 2026.";
+  }
+  if (stateSlug === "arkansas") {
+    return "License fee $125. Manager registration $20. Collector registration $20. Renewal $125 plus $20 per collector. Bond at least $10,000, $20,000, or $25,000 by collector count. Licenses expire June 30. Sources: Arkansas State Board of Collection Agencies licensing forms; 17 CAR section 280-201. As of December 2026.";
+  }
   return undefined;
 }
 
@@ -517,18 +526,22 @@ function buildCollectionHub(): DirectoryHub {
   }));
   return {
     slug: "collection",
-    title: "State licensing rules for debt collectors",
+    title: "Licensed debt collectors by state",
     description:
-      "State licensing rules for debt collectors, including which states have no license, the Colorado application, and the Wyoming collection agency license.",
-    h1: "State licensing rules for debt collectors",
-    lede: `A third-party collection agency generally needs a state collection license in each state that issues one, based on where the debtor lives. There is no national collection agency license. This directory records no standalone statewide collection-agency license in ${noneNames}. Confirm with the agency before treating collection as unlicensed in ${confirmNames}. The other ${licensed.length} states generally require a statewide license or registration. Use the multi-state licensing guide to list the debtor states. The Colorado collection agency license application and the Wyoming collection agency license are state filings.`,
+      "Licensed debt collectors by state, including the Florida and Arkansas collection agency licenses, the Georgia answer, and how to check a company's status.",
+    h1: "Licensed debt collectors by state",
+    lede: `Licensed debt collectors need the license or registration of each state that issues one. There is no national collection agency license. A Florida collection agency license is the consumer collection agency registration. A Georgia collection agency license is not issued. An Arkansas collection agency license comes from the State Board of Collection Agencies. This directory records no standalone statewide collection-agency license in ${noneNames}. Confirm with the agency before treating collection as unlicensed in ${confirmNames}. The other ${licensed.length} states generally require a statewide license or registration. Use the multi-state licensing guide to list the debtor states. The Colorado collection agency license application and the Wyoming collection agency license are state filings.`,
     ledeLinks: [
+      { phrase: "Florida collection agency license", href: "/states/florida/collection" },
+      { phrase: "Georgia collection agency license", href: "/states/georgia/collection" },
+      { phrase: "Arkansas collection agency license", href: "/states/arkansas/collection" },
       { phrase: "multi-state licensing guide", href: "/guides/multi-state" },
       { phrase: "Colorado collection agency license application", href: "/states/colorado/collection" },
       { phrase: "Wyoming collection agency license", href: "/states/wyoming/collection" },
     ],
     jumps: [
       { href: "#who-needs", label: "Who needs a collection license" },
+      { href: "#fl-ga-ar", label: "Florida, Georgia, and Arkansas" },
       { href: "#state-rules", label: "Colorado, Wyoming, and status checks" },
       { href: "#states", label: "All states" },
       { href: "#faq", label: "FAQ" },
@@ -560,6 +573,24 @@ function buildCollectionHub(): DirectoryHub {
         ],
       },
       {
+        id: "fl-ga-ar",
+        heading: "Florida, Georgia, and Arkansas collection agency licenses",
+        paragraphs: [
+          {
+            text: "A Florida collection agency license is the consumer collection agency registration under Florida Statutes section 559.555. The Florida page lists the registration fee, the October 1 to December 31 renewal, and the Office of Financial Regulation license search. Florida files this registration in the REAL system.",
+            links: [{ phrase: "Florida page", href: "/states/florida/collection" }],
+          },
+          {
+            text: "A Georgia collection agency license is not issued. As of December 2026, the Department of Banking and Finance states that it does not regulate collection agencies, debt collectors, or other entities or individuals collecting debts. The Georgia page is the lookup answer: there is no statewide license record to check.",
+            links: [{ phrase: "Georgia page", href: "/states/georgia/collection" }],
+          },
+          {
+            text: "An Arkansas collection agency license is required for an agency located in Arkansas or one that contacts debtors in Arkansas. The Arkansas page lists the Board fee, the bond schedule, and the June 30 expiration. File with the Board, not through a mortgage or lender desk.",
+            links: [{ phrase: "Arkansas page", href: "/states/arkansas/collection" }],
+          },
+        ],
+      },
+      {
         id: "state-rules",
         heading: "Colorado, Wyoming, and how to check licensing status",
         paragraphs: [
@@ -582,7 +613,7 @@ function buildCollectionHub(): DirectoryHub {
     tableId: "states",
     tableHeading: "Which states require a collection agency license",
     tableLead:
-      "The note on each row is the scope recorded for that state. Colorado and Wyoming rows also quote the fee and bond from the regulator or statute linked on the state page. Other fee and bond figures stay on the state page.",
+      "The note on each row is the scope recorded for that state. Florida, Georgia, Arkansas, Colorado, and Wyoming rows also quote the current fee, bond, or no-license finding from the regulator or statute linked on the state page. Other fee and bond figures stay on the state page.",
     rows,
     faqs: [
       {
@@ -619,10 +650,26 @@ function buildCollectionHub(): DirectoryHub {
       },
       {
         q: "Where do I check the licensing status of a collection company?",
-        a: "Use the agency in that state's row and search the legal name. A national company name is not a national license. Colorado and Wyoming each publish the lookup path on the state page linked from this table. NMLS Consumer Access lists a firm only when that state manages the license on NMLS.",
+        a: "Use the agency in that state's row and search the legal name. A national company name, including Financial Recovery Services, is not a national license. Florida uses the Office of Financial Regulation license search. Arkansas uses the State Board of Collection Agencies. Georgia does not issue a statewide collection agency license, so that state has no collection license record to check. Colorado and Wyoming publish the lookup path on the state page. This page does not state whether a named company is licensed.",
+      },
+      {
+        q: "What is a Florida collection agency license?",
+        a: "Florida calls it a consumer collection agency registration with the Office of Financial Regulation. The Florida row and the Florida page list the fee, the renewal dates, and the license lookup. There is no national collection agency license.",
+      },
+      {
+        q: "Does Georgia issue a collection agency license?",
+        a: "No. The Department of Banking and Finance states that it does not regulate collection agencies or debt collectors. Collectors who contact Georgia consumers still follow the FDCPA. There is no statewide license record to check for a company name.",
+      },
+      {
+        q: "What is an Arkansas collection agency license?",
+        a: "It is the license from the Arkansas State Board of Collection Agencies for an agency located in Arkansas or one that contacts debtors in Arkansas. The Arkansas page lists the fee, the bond, and the June 30 renewal. The filing is with the Board.",
+      },
+      {
+        q: "Where can I find a licensed debt collection agency?",
+        a: "Start with the state where the debtor lives. This table shows whether that state licenses collection agencies and which agency holds the record. A licensed debt collection agency in one state is not licensed in every state by that one credential.",
       },
     ],
-    updated: "2026-11-07",
+    updated: "2026-12-03",
   };
 }
 
@@ -783,7 +830,7 @@ for (const hub of Object.values(hubs)) assertHub(hub);
 const moneyHub = hubs["money-transmitters"];
 const moneyQuestion = "Which states require a money transmitter license for a payments startup?";
 if (moneyHub.updated !== "2026-11-07") throw new Error("Money transmitter hub date is not November 7, 2026");
-if (hubs.collection.updated !== "2026-11-07") throw new Error("Collection hub date is not November 7, 2026");
+if (hubs.collection.updated !== "2026-12-03") throw new Error("Collection hub date is not December 3, 2026");
 if (!moneyHub.sections.some((section) => section.heading === moneyQuestion)) {
   throw new Error("Money transmitter question heading missing");
 }
@@ -967,13 +1014,15 @@ function buildLendingIntro(): LendingIntro {
           ...(type.whoLead ? [{ text: type.whoLead }] : []),
           { text: type.whoNeeds },
           {
-            text: "Map the product before you file. The same installment loan can be a consumer-finance license in one state and a sales-finance license in the next. California uses a California Financing Law license. Florida splits a Chapter 516 consumer finance license from Chapter 520 sales finance. New York uses a licensed-lender authority for some loans. Texas consumer loans generally file with the Office of Consumer Credit Commissioner. Tennessee uses an industrial loan and thrift registration and a separate flexible credit license. Those are different authorities. Open the state page before you treat one name as the license everywhere.",
+            text: "Map the product before you file. The same installment loan can be a consumer-finance license in one state and a sales-finance license in the next. California uses a California Financing Law license. Florida splits a Chapter 516 consumer finance license from Chapter 520 sales finance. New York uses a licensed-lender authority for some loans. Texas consumer loans generally file with the Office of Consumer Credit Commissioner. Tennessee uses an industrial loan and thrift registration and a separate flexible credit license. Louisiana consumer lending is the licensed lender consumer loan license. North Dakota consumer lending is the money broker license, and that license also covers commercial lending. Those are different authorities. Open the state page before you treat one name as the license everywhere.",
             links: [
               { phrase: "California Financing Law license", href: "/states/california/lending" },
               { phrase: "Florida", href: "/states/florida/lending" },
               { phrase: "New York", href: "/states/new-york/lending" },
               { phrase: "Texas", href: "/states/texas/lending" },
               { phrase: "Tennessee", href: "/states/tennessee/lending" },
+              { phrase: "Louisiana consumer lending", href: "/states/louisiana/lending" },
+              { phrase: "North Dakota consumer lending", href: "/states/north-dakota/lending" },
             ],
           },
         ],
@@ -1031,7 +1080,7 @@ function buildLendingIntro(): LendingIntro {
         a: "No. NMLS is where the company file and control persons are submitted. The state still issues the license. Use the state agency checklist after the company record is open.",
       },
     ],
-    updated: "2026-11-23",
+    updated: "2026-12-03",
   };
   assertPlain("lending title", page.title, false);
   assertPlain("lending description", page.description, false);
@@ -1060,7 +1109,7 @@ function buildLendingIntro(): LendingIntro {
     if (!inLede && !guideHrefs.includes(href)) throw new Error(`lending page is missing ${href}`);
   }
   if (/cornerstone/i.test(JSON.stringify(page))) throw new Error("lending intro mentions Cornerstone");
-  if (page.updated !== "2026-11-23") throw new Error("lending intro date is not November 23, 2026");
+  if (page.updated !== "2026-12-03") throw new Error("lending intro date is not December 3, 2026");
   assertPlain("lending answer heading", page.answerHeading, false);
   if (page.answerRows.length !== 10) throw new Error("lending answer table is not 10 states");
   const expectedStates = [
@@ -1143,7 +1192,7 @@ export function lendingBreadcrumbSchema(page: LendingIntro) {
 export function nationalHubLinks(): { href: string; anchor: string }[] {
   return [
     { href: "/directory/money-transmitters", anchor: "Money transmitter license requirements by state" },
-    { href: "/directory/collection", anchor: "State licensing rules for debt collectors" },
+    { href: "/directory/collection", anchor: "Licensed debt collectors by state" },
     { href: "/directory/mortgage", anchor: "Mortgage company and broker license requirements by state" },
   ];
 }
