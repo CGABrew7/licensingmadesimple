@@ -168,6 +168,78 @@ const TX_SOS_FORM: SourceLink = {
   label: "Texas Secretary of State Form 2901",
   url: "https://www.sos.texas.gov/statdoc/forms/2901.pdf",
 };
+const FL_CCA: SourceLink = {
+  label: "Florida Office of Financial Regulation, consumer collection agencies",
+  url: "https://flofr.gov/divisions-offices/division-of-consumer-finance/consumer-collection-agencies",
+};
+const FL_555: SourceLink = {
+  label: "2026 Florida Statutes section 559.555",
+  url: "https://www.flsenate.gov/Laws/Statutes/2026/0559.555",
+};
+const FL_553: SourceLink = {
+  label: "2026 Florida Statutes section 559.553",
+  url: "https://www.flsenate.gov/Laws/Statutes/2026/0559.553",
+};
+const FL_VERIFY: SourceLink = {
+  label: "Florida Office of Financial Regulation, verify a license",
+  url: "https://flofr.gov/education/verify-a-license",
+};
+const FL_FORM: SourceLink = {
+  label: "Florida Form OFR-559-101, consumer collection agency registration",
+  url: "https://flofr.gov/docs/default-source/documents/forms/ofr-559-101---registration-of-consumer-collection-agency.pdf?sfvrsn=49e69c43_1",
+};
+const GA_DBF: SourceLink = {
+  label: "Georgia Department of Banking and Finance, debt collection",
+  url: "https://dbf.georgia.gov/debt-collection",
+};
+const AR_BOARD: SourceLink = {
+  label: "Arkansas State Board of Collection Agencies",
+  url: "https://labor.arkansas.gov/licensing/arkansas-state-board-of-collection-agencies/",
+};
+const AR_FORMS: SourceLink = {
+  label: "Arkansas State Board of Collection Agencies, licensing forms",
+  url: "https://labor.arkansas.gov/licensing/arkansas-state-board-of-collection-agencies/licensing-forms-for-collection-agencies/",
+};
+const AR_RULE: SourceLink = {
+  label: "17 CAR section 280-201, collection agency licensure",
+  url: "https://codeofarrules.arkansas.gov/Rules/Rule?chapterID=178&levelType=section&partID=776&sectionID=27855&subChapterID=221&subPartID=4426&titleID=17",
+};
+const WY_103: SourceLink = {
+  label: "Wyoming Statute 40-22-103",
+  url: "https://law.justia.com/codes/wyoming/title-40/chapter-22/section-40-22-103/",
+};
+const WY_104: SourceLink = {
+  label: "Wyoming Statute 40-22-104",
+  url: "https://law.justia.com/codes/wyoming/title-40/chapter-22/section-40-22-104/",
+};
+const WY_106: SourceLink = {
+  label: "Wyoming Statute 40-22-106",
+  url: "https://law.justia.com/codes/wyoming/title-40/chapter-22/section-40-22-106/",
+};
+const WY_109: SourceLink = {
+  label: "Wyoming Statute 40-22-109",
+  url: "https://law.justia.com/codes/wyoming/title-40/chapter-22/section-40-22-109/",
+};
+const WY_MT_APP: SourceLink = {
+  label: "Wyoming Division of Banking, money transmitter applications",
+  url: "https://wyomingbankingdivision.wyo.gov/money-transmitters/application-forms",
+};
+const ND_FAQ: SourceLink = {
+  label: "North Dakota Department of Financial Institutions, non-depository FAQ",
+  url: "https://www.nd.gov/dfi/about-dfi/non-depository/frequently-asked-questions-non-depository",
+};
+const ND_CODE: SourceLink = {
+  label: "North Dakota Century Code chapter 13-04.1",
+  url: "https://ndlegis.gov/cencode/t13c04-1.pdf",
+};
+const LA_FAQ: SourceLink = {
+  label: "Louisiana Office of Financial Institutions, licensed lender FAQs",
+  url: "https://ofi.la.gov/non-depository/licensed-lenders/faqs/",
+};
+const LA_FEE: SourceLink = {
+  label: "Louisiana Revised Statutes section 9:3561.1",
+  url: "https://legis.la.gov/legis/Law.aspx?d=107678",
+};
 
 export const verifiedRequirements: Partial<Record<`${string}/${LicenseSlug}`, VerifiedRequirement>> = {
   "montana/money-transmitters": {
@@ -437,7 +509,7 @@ export const verifiedRequirements: Partial<Record<`${string}/${LicenseSlug}`, Ve
       "Colorado collection agency license application, fees, and surety bond. File with the Collection Agency Board in the Attorney General's office.",
     h1: "Colorado collection agency license application",
     related: [
-      { href: "/directory/collection", anchor: "State licensing rules for debt collectors" },
+      { href: "/directory/collection", anchor: "Licensed debt collectors by state" },
       { href: "/states/wyoming/collection", anchor: "Wyoming collection agency license" },
       { href: "/guides/multi-state", anchor: "Multi-state collection filings" },
       { href: "/states/colorado/mortgage", anchor: "Mortgage licenses in Colorado" },
@@ -518,7 +590,7 @@ export const verifiedRequirements: Partial<Record<`${string}/${LicenseSlug}`, Ve
       "Wyoming collection agency license application on NMLS, the Board fee, the $10,000 surety bond, and the November 1 to December 1 renewal.",
     h1: "Wyoming collection agency license",
     related: [
-      { href: "/directory/collection", anchor: "State licensing rules for debt collectors" },
+      { href: "/directory/collection", anchor: "Licensed debt collectors by state" },
       { href: "/states/colorado/collection", anchor: "Colorado collection agency license application" },
       { href: "/guides/multi-state", anchor: "Multi-state collection filings" },
       { href: "/states/wyoming/money-transmitters", anchor: "Money transmitter license in Wyoming" },
@@ -593,11 +665,11 @@ export const verifiedRequirements: Partial<Record<`${string}/${LicenseSlug}`, Ve
     ],
   },
   "tennessee/lending": {
-    lastVerified: "2026-11-03",
-    title: "Tennessee consumer lending license",
+    lastVerified: "2026-12-03",
+    title: "Tennessee consumer finance license",
     description:
-      "Tennessee consumer finance and industrial loan and thrift registration, the surety bond, flex loans, and commercial mortgage versus business lending.",
-    h1: "Tennessee consumer lending license",
+      "Tennessee consumer finance and consumer lending licenses: industrial loan and thrift registration, flex loans, and commercial or business lending.",
+    h1: "Tennessee consumer finance license",
     related: [
       { href: "/directory/lending", anchor: "Consumer lending licenses by state" },
       { href: "/states/tennessee/mortgage", anchor: "Mortgage license in Tennessee" },
@@ -605,7 +677,7 @@ export const verifiedRequirements: Partial<Record<`${string}/${LicenseSlug}`, Ve
       { href: "/guides/multi-state", anchor: "Multi-state lending filings" },
     ],
     fee: {
-      value: "For fiscal year 2026-2027, effective November 1, 2026, the annual supervision fee is $795 for industrial loan and thrift registrants and $1,195 for flexible credit licensees. The fee includes the annual licensing or registration fee and the cost of a routine examination. It is paid with a new or renewal application, and payment is a condition of issuance or renewal. Tenn. Code Ann. section 45-1-118(i).",
+      value: "As of December 2026, for fiscal year 2026-2027, effective November 1, 2026, the annual supervision fee is $795 for industrial loan and thrift registrants and $1,195 for flexible credit licensees. The fee includes the annual licensing or registration fee and the cost of a routine examination. It is paid with a new or renewal application, and payment is a condition of issuance or renewal. Tenn. Code Ann. section 45-1-118(i).",
       sources: [TN_FEE, TN_TILT, TN_FLEX],
     },
     bond: {
@@ -660,6 +732,18 @@ export const verifiedRequirements: Partial<Record<`${string}/${LicenseSlug}`, Ve
       {
         q: "Does a Tennessee commercial mortgage need this license?",
         a: "A commercial mortgage that is not a residential mortgage loan is outside the Chapter 13 mortgage lender license. Section 45-13-105(25) limits that license to loans primarily for personal, family, or household use secured by a dwelling. Residential mortgage lending is the Tennessee mortgage page, not this registration, unless the lender is an industrial loan and thrift registrant making those residential loans.",
+      },
+      {
+        q: "What is a Tennessee consumer lender license?",
+        a: "It is the industrial loan and thrift registration, or a flexible credit license when the product is a flex loan. As of December 2026 the fiscal year 2026-2027 supervision fee is $795 for the registration and $1,195 for a flexible credit license. The Department does not publish another license under the consumer lender name.",
+      },
+      {
+        q: "Does Tennessee issue a commercial lending license?",
+        a: "No license by that name is on the Department's consumer lending list. A company making loans as an industrial loan and thrift registrant uses that registration. A commercial mortgage that is not a residential mortgage loan is outside the Chapter 13 mortgage lender license.",
+      },
+      {
+        q: "Does Tennessee issue a business lending license?",
+        a: "No. The Department's consumer lending list does not name a business lending license. Business lending done as an industrial loan and thrift company uses that registration. A bank or another lender already supervised by a state or federal agency is outside the chapter under section 45-5-104.",
       },
     ],
     steps: [
@@ -784,7 +868,7 @@ export const verifiedRequirements: Partial<Record<`${string}/${LicenseSlug}`, Ve
       "No Texas collection agency license. Third-party collectors file a $10,000 surety bond with the Secretary of State. Finance Code section 392.101.",
     h1: "Texas collection agency license",
     related: [
-      { href: "/directory/collection", anchor: "State licensing rules for debt collectors" },
+      { href: "/directory/collection", anchor: "Licensed debt collectors by state" },
       { href: "/states/oklahoma/collection", anchor: "Collection agency rules in Oklahoma" },
       { href: "/states/texas/lending", anchor: "Consumer lending in Texas" },
     ],
@@ -858,6 +942,427 @@ export const verifiedRequirements: Partial<Record<`${string}/${LicenseSlug}`, Ve
       },
     ],
   },
+  "florida/collection": {
+    lastVerified: "2026-12-03",
+    title: "Florida collection agency license",
+    description:
+      "Florida collection agency license: the consumer collection agency registration, a $200 fee, and where to check a company's licensing status.",
+    h1: "Florida collection agency license",
+    related: [
+      { href: "/directory/collection", anchor: "Licensed debt collectors by state" },
+      { href: "/states/georgia/collection", anchor: "Georgia collection agency license" },
+      { href: "/states/arkansas/collection", anchor: "Arkansas collection agency license" },
+      { href: "/guides/multi-state", anchor: "Multi-state collection filings" },
+    ],
+    fee: {
+      value: "As of December 2026, Florida Statutes section 559.555(2)(b) sets a nonrefundable application fee of $200. Application fees may not be prorated for partial years of registration. The renewal fee is equal to that registration fee, so it is also $200. Fingerprint processing costs are paid by each control person. The statute does not set a dollar amount for those fingerprint costs.",
+      sources: [FL_555, FL_CCA, FL_FORM],
+    },
+    bond: {
+      value: "Florida Statutes section 559.555 does not require a surety bond for the consumer collection agency registration. As of December 2026 the items that section requires are the application, the $200 fee, and fingerprints for each control person.",
+      sources: [FL_555],
+    },
+    timeline: {
+      value: "As of December 2026, renewal is made between October 1 and December 31. Form OFR-559-101, effective September 9, 2015 and still the Office application form, says the registration period is January 1 to December 31 and that a registration not renewed by December 31 expires. The $200 fee on that form matches section 559.555.",
+      sources: [FL_555, FL_FORM],
+    },
+    sections: [
+      {
+        heading: "Florida collection agency license",
+        paragraphs: [
+          "Florida calls this credential a consumer collection agency registration, not a separate license title. Section 559.553 says a person may not act as a consumer collection agency in Florida without registering and keeping that registration. The Office of Financial Regulation, Division of Consumer Finance, takes the filing. As of December 2026 the registration is filed in the Office REAL system, not on NMLS.",
+          "The Office page says the registration covers collecting consumer debts asserted to be owed to another person, including a third-party collector. A registered consumer collection agency may also collect third-party commercial debts when less than half of its collection revenue comes from commercial claims.",
+        ],
+      },
+      {
+        heading: "Who is outside the registration",
+        paragraphs: [
+          "Section 559.553(3) lists who the registration does not cover: an original creditor, a member of The Florida Bar, a financial institution authorized to do business in Florida and any wholly owned subsidiary and affiliate, a licensed real estate broker, an insurance company authorized to do business in Florida, a consumer finance company and any wholly owned subsidiary and affiliate, a person licensed under chapter 520, an out-of-state consumer debt collector who does not solicit consumer debt accounts from credit grantors with a business presence in Florida, and an FDIC-insured institution or its subsidiary or affiliate.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is a Florida collection agency license?",
+        a: "It is the consumer collection agency registration under Florida Statutes section 559.555. As of December 2026 a person who acts as a consumer collection agency must register with the Office of Financial Regulation. The nonrefundable application fee is $200.",
+      },
+      {
+        q: "How much does a Florida collection agency registration cost?",
+        a: "The application fee is $200 and is not prorated. The renewal fee equals the registration fee, so it is also $200. Fingerprint costs for each control person are extra, and section 559.555 does not print that dollar amount.",
+      },
+      {
+        q: "When do I renew a Florida consumer collection agency registration?",
+        a: "Renew between October 1 and December 31. The Office form says the registration period runs from January 1 to December 31, and a registration that is not renewed by December 31 expires.",
+      },
+      {
+        q: "Does Florida require a collection agency bond?",
+        a: "Section 559.555 does not require a surety bond for the consumer collection agency registration. The section requires the application, the $200 fee, and fingerprints.",
+      },
+      {
+        q: "Where do I check the licensing status of a collection company in Florida?",
+        a: "Use the Office of Financial Regulation license search and look up the legal name. Collection agencies are one of the types on that search. A trade name is not the registration. This page does not state whether a named company, including Financial Recovery Services, is registered.",
+      },
+    ],
+    steps: [
+      {
+        name: "Confirm the registration applies",
+        text: "Read Florida Statutes sections 559.553 and 559.555. A consumer collection agency must register. The exemptions are in section 559.553(3).",
+      },
+      {
+        name: "File in the REAL system",
+        text: "Submit Form OFR-559-101 and the fees through the Office of Financial Regulation REAL system. This registration is not an NMLS filing.",
+      },
+      {
+        name: "Pay $200 and complete fingerprints",
+        text: "Pay the nonrefundable $200 application fee. Each control person submits fingerprints. The person being checked pays the fingerprint processing cost.",
+      },
+      {
+        name: "Renew from October 1 to December 31",
+        text: "The registration runs through December 31. File the renewal and the $200 renewal fee in that window.",
+      },
+    ],
+  },
+  "georgia/collection": {
+    lastVerified: "2026-12-03",
+    title: "Georgia collection agency license",
+    description:
+      "Georgia collection agency license: the Department of Banking and Finance does not regulate collection agencies or debt collectors. The FDCPA still applies.",
+    h1: "Georgia collection agency license",
+    related: [
+      { href: "/directory/collection", anchor: "Licensed debt collectors by state" },
+      { href: "/states/florida/collection", anchor: "Florida collection agency license" },
+      { href: "/states/arkansas/collection", anchor: "Arkansas collection agency license" },
+      { href: "/guides/multi-state", anchor: "Multi-state collection filings" },
+    ],
+    fee: {
+      value: "As of December 2026, there is no collection agency registration fee. The Department of Banking and Finance states that it does not regulate collection agencies, debt collectors, or other entities or individuals collecting debts.",
+      sources: [GA_DBF],
+    },
+    bond: {
+      value: "No collection agency surety bond is published for this activity. The Department of Banking and Finance states that it does not regulate collection agencies or debt collectors.",
+      sources: [GA_DBF],
+    },
+    timeline: {
+      value: "There is no statewide collection agency application, so there is no review-day count. As of December 2026 the Department of Banking and Finance still says it does not regulate collection agencies.",
+      sources: [GA_DBF],
+    },
+    sections: [
+      {
+        heading: "Georgia collection agency license",
+        paragraphs: [
+          "Georgia does not issue a collection agency license. As of December 2026 the Department of Banking and Finance debt collection page says the Department does not regulate collection agencies, debt collectors, or other entities or individuals collecting debts. Collectors who contact Georgia consumers still follow the FDCPA.",
+          "A complaint about a collector who is not an attorney can go to the Georgia Attorney General. This page does not state whether a named company is licensed, because the state does not keep a collection agency license record.",
+        ],
+      },
+    ],
+    faqs: [],
+    steps: [
+      {
+        name: "Read the Department of Banking and Finance page",
+        text: "Open the debt collection page. It states that the Department does not regulate collection agencies or debt collectors.",
+      },
+      {
+        name: "Do not file a collection application with the Department",
+        text: "There is no statewide collection agency application. A lending license is a different filing.",
+      },
+      {
+        name: "Follow the FDCPA",
+        text: "Collectors who contact Georgia consumers still follow the Fair Debt Collection Practices Act.",
+      },
+    ],
+  },
+  "arkansas/collection": {
+    lastVerified: "2026-12-03",
+    title: "Arkansas collection agency license",
+    description:
+      "Arkansas collection agency license from the State Board of Collection Agencies. The license fee is $125 and the surety bond starts at $10,000.",
+    h1: "Arkansas collection agency license",
+    related: [
+      { href: "/directory/collection", anchor: "Licensed debt collectors by state" },
+      { href: "/states/florida/collection", anchor: "Florida collection agency license" },
+      { href: "/states/georgia/collection", anchor: "Georgia collection agency license" },
+      { href: "/guides/multi-state", anchor: "Multi-state collection filings" },
+    ],
+    fee: {
+      value: "As of December 2026, the Board licensing forms charge a license fee of $125, a manager registration fee of $20, and a collector registration fee of $20 per collector. Renewal is $125 plus $20 per collector. 17 CAR section 280-201 cites the $125 license fee and the $20 employee registration fee in Arkansas Code section 17-24-305(a).",
+      sources: [AR_FORMS, AR_RULE, AR_BOARD],
+    },
+    bond: {
+      value: "As of December 2026, the surety bond is at least $10,000 for up to five collectors, at least $20,000 for six to 12 collectors, and at least $25,000 for more than 12 collectors. Each office location needs its own license and bond. The bond must show the agency's current physical address.",
+      sources: [AR_FORMS, AR_RULE],
+    },
+    timeline: {
+      value: "Licenses expire June 30. The Board accepts renewal applications from April 1 until June 30 and no longer accepts late renewals. A new license issued on or after March 1 remains active until June 30 of the following year. Collecting without a valid license after June 30 can bring a penalty of $50 to $500 per day.",
+      sources: [AR_FORMS, AR_RULE],
+    },
+    sections: [
+      {
+        heading: "Arkansas collection agency license",
+        paragraphs: [
+          "The State Board of Collection Agencies says a collection agency must be licensed if it is located in Arkansas or if it contacts debtors in Arkansas. As of December 2026 the Board is part of the Arkansas Department of Labor and Licensing, and applications go through the Enterprise Licensing and Permitting portal. This is not an NMLS filing.",
+          "The licensing period in 17 CAR section 280-201 runs from July 1 to June 30. Collectors, solicitors, and managers are registered for that period. A license is not transferable.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is an Arkansas collection agency license?",
+        a: "It is the license from the Arkansas State Board of Collection Agencies for an agency located in Arkansas or one that contacts debtors in Arkansas. As of December 2026 the license fee is $125. The surety bond is at least $10,000, $20,000, or $25,000 based on the number of collectors.",
+      },
+      {
+        q: "Where do I file an Arkansas collection agency license?",
+        a: "File with the State Board of Collection Agencies through its Enterprise Licensing and Permitting portal. The Board, not the banking department, issues the license.",
+      },
+      {
+        q: "When does an Arkansas collection agency license expire?",
+        a: "It expires June 30. Renewal applications are accepted from April 1 until June 30. A new license issued on or after March 1 remains active until June 30 of the following year. The renewal fee is $125 plus $20 per collector.",
+      },
+      {
+        q: "Where do I check the licensing status of a collection company in Arkansas?",
+        a: "Ask the Arkansas State Board of Collection Agencies and search the legal name. A trade name is not the license. This page does not state whether a named company, including Financial Recovery Services, is licensed.",
+      },
+    ],
+    steps: [
+      {
+        name: "Confirm the Board is the desk",
+        text: "The State Board of Collection Agencies licenses an agency located in Arkansas or one that contacts debtors in Arkansas.",
+      },
+      {
+        name: "File the $125 license fee and the bond",
+        text: "Pay the $125 license fee, register the manager for $20, and register each collector for $20. File a bond of at least $10,000, $20,000, or $25,000 based on collector count.",
+      },
+      {
+        name: "Use a separate license for each location",
+        text: "17 CAR section 280-201 requires a separate license and surety bond for each office.",
+      },
+      {
+        name: "Renew by June 30",
+        text: "Submit the renewal from April 1 through June 30. The Board does not accept late renewals.",
+      },
+    ],
+  },
+  "wyoming/money-transmitters": {
+    lastVerified: "2026-12-03",
+    title: "Wyoming money transmitter license",
+    description:
+      "Wyoming money transmitter license for services to Wyoming residents, the statutory security device, and the Division of Banking filing on NMLS.",
+    h1: "Wyoming money transmitter license",
+    related: [
+      { href: "/directory/money-transmitters", anchor: "Money transmitter license requirements by state" },
+      { href: "/states/wyoming/collection", anchor: "Wyoming collection agency license" },
+      { href: "/states/wyoming/lending", anchor: "Consumer lending in Wyoming" },
+      { href: "/guides/nmls", anchor: "How NMLS filings work" },
+    ],
+    fee: {
+      value: "As of December 2026, Wyoming Statute 40-22-109 sets a nonrefundable application fee not to exceed $3,000 for each license, in the amount the commissioner sets by rule. The NMLS License Requirements and Fees Chart checked October 13, 2026 lists an application fee of $2,500, a license registration fee of $0, and an NMLS processing fee of $120 for the Money Transmitter License. The Division of Banking application page checked December 3, 2026 requires the filing on NMLS and does not restate those chart amounts.",
+      sources: [WY_109, NMLS_CHART, WY_MT_APP],
+    },
+    bond: {
+      value: "As of December 2026, Wyoming Statute 40-22-106 requires a surety bond, irrevocable letter of credit, or similar security device of $10,000 or two and one-half times the outstanding payment instruments, whichever is greater, not to exceed $500,000. The licensee may deposit approved cash or securities in place of that device. The NMLS chart checked October 13, 2026 lists a minimum surety bond of $10,000 and allows an alternate security device upload.",
+      sources: [WY_106, NMLS_CHART],
+    },
+    timeline: {
+      value: "The Division of Banking application page does not state a review-day count. Applications and later license activity are filed on NMLS.",
+      sources: [WY_MT_APP],
+    },
+    sections: [
+      {
+        heading: "Who needs a Wyoming money transmitter license",
+        paragraphs: [
+          "Wyoming Statute 40-22-103 says no person shall engage in the business of money transmission without a license, except a person exempt under section 40-22-104. A person is engaged in that business if the person advertises, offers, or provides services to Wyoming residents for personal, family, or household use, including over the internet. The statute has applied since October 1, 2003. The Division of Banking regulates money transmitters.",
+          "An authorized delegate or subdelegate acting within a written contract described in section 40-22-118 does not need a separate license. A separate license is required for each business name. Section 40-22-104 lists exemptions, including specified banks and credit unions and certain virtual-currency activity.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Who needs a Wyoming money transmitter license?",
+        a: "A person who advertises, offers, or provides money transmission to Wyoming residents for personal, family, or household use, unless section 40-22-104 exempts that person. File with the Division of Banking on NMLS. As of December 2026 the security device starts at $10,000.",
+      },
+      {
+        q: "What is the Wyoming money transmitter application fee?",
+        a: "Section 40-22-109 caps the nonrefundable application fee at $3,000, in the amount the commissioner sets by rule. The NMLS chart checked October 13, 2026 lists $2,500, a $0 license registration fee, and a $120 NMLS processing fee. The Division page checked December 3, 2026 does not restate those chart amounts.",
+      },
+      {
+        q: "What bond does a Wyoming money transmitter need?",
+        a: "Section 40-22-106 sets the security device at $10,000 or two and one-half times outstanding payment instruments, whichever is greater, and not more than $500,000. Approved cash or securities can stand in for the device.",
+      },
+      {
+        q: "Does an authorized delegate need a separate Wyoming license?",
+        a: "No, when the delegate acts within the written contract described in section 40-22-118. Each business name still needs its own license under section 40-22-103.",
+      },
+    ],
+    steps: [
+      {
+        name: "Test section 40-22-103",
+        text: "The license applies when money transmission is advertised, offered, or provided to Wyoming residents for personal, family, or household use, unless section 40-22-104 exempts the person.",
+      },
+      {
+        name: "File on NMLS",
+        text: "The Division of Banking requires money transmitter applications and license activity on NMLS.",
+      },
+      {
+        name: "Budget the application fee",
+        text: "The statute caps the fee at $3,000. The October 13, 2026 NMLS chart lists $2,500 plus a $120 processing fee and a $0 registration fee.",
+      },
+      {
+        name: "File the security device",
+        text: "Provide at least $10,000, or two and one-half times outstanding payment instruments if that amount is greater, and not more than $500,000.",
+      },
+    ],
+  },
+  "north-dakota/lending": {
+    lastVerified: "2026-12-03",
+    title: "North Dakota consumer lending license",
+    description:
+      "North Dakota consumer lending license: the money broker license covers consumer and commercial lending, with the fee, bond, and renewal on this page.",
+    h1: "North Dakota consumer lending license",
+    related: [
+      { href: "/directory/lending", anchor: "Consumer lending licenses by state" },
+      { href: "/states/tennessee/lending", anchor: "Tennessee consumer finance license" },
+      { href: "/states/louisiana/lending", anchor: "Louisiana consumer lending license" },
+      { href: "/states/north-dakota/money-transmitters", anchor: "Money transmitter license in North Dakota" },
+    ],
+    fee: {
+      value: "As of December 2026, NDCC 13-04.1-04 requires a $400 investigation fee, which is not refundable, and a $400 annual license fee, plus a $50 annual fee for each branch registered to engage in money brokering. The Department's non-depository FAQ states the same $400, $400, and $50 amounts and says NMLS processing, background, and credit-report charges are additional. The FAQ does not print the NMLS processing dollar amount.",
+      sources: [ND_CODE, ND_FAQ],
+    },
+    bond: {
+      value: "As of December 2026, NDCC 13-04.1-04.1 requires each licensee to maintain a surety bond of not less than $50,000 in a form the commissioner prescribes. NDCC 13-04.1-04.2 requires continuous minimum net worth of $25,000.",
+      sources: [ND_CODE],
+    },
+    timeline: {
+      value: "The Department says the renewal period begins November 1 and closes December 31. NDCC 13-04.1-05 says the license expires December 31 and the renewal application must be submitted 30 days before expiration, with the annual fees. A delinquent renewal can add a $50 fee. The FAQ does not state an application review-day count.",
+      sources: [ND_FAQ, ND_CODE],
+    },
+    sections: [
+      {
+        heading: "North Dakota consumer lending license",
+        paragraphs: [
+          "The consumer lending license in North Dakota is the money broker license. NDCC 13-04.1-02 requires it for money brokering when the borrower lives in North Dakota. The Department defines money brokering as arranging or providing loans or leases, or soliciting the right to find lenders or provide loans, for persons or businesses that want funds for any purpose. The Department says that definition includes both consumer and commercial lending.",
+          "There is no separate license named consumer finance license. Deferred presentment is a different Department license. The Department does not require a physical office in the state for the money broker license. Banks, credit unions, and the other entities listed in NDCC 13-04.1-02.1 are outside the chapter.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the North Dakota consumer lending license?",
+        a: "It is the money broker license issued by the Department of Financial Institutions and filed on NMLS. It applies when the borrower lives in North Dakota. As of December 2026 the investigation fee is $400 and the annual license fee is $400.",
+      },
+      {
+        q: "Does North Dakota have a consumer finance license?",
+        a: "Not as a separate license. Consumer lending uses the money broker license. The Department's money broker FAQ does not list a consumer finance license beside it.",
+      },
+      {
+        q: "Does commercial lending need a North Dakota license?",
+        a: "Yes. The Department says the money broker definition includes both consumer and commercial lending. File the money broker license when the borrower lives in North Dakota, unless an exemption in NDCC 13-04.1-02.1 applies.",
+      },
+      {
+        q: "What bond and net worth does a North Dakota money broker need?",
+        a: "A surety bond of not less than $50,000, and continuous net worth of at least $25,000. Each registered branch adds a $50 annual fee.",
+      },
+      {
+        q: "How do I check whether a company holds a North Dakota money broker license?",
+        a: "The Department says non-bank and credit union money brokers are on NMLS, and the lookup is NMLS Consumer Access. Search the legal name. This page does not state whether a named company is licensed.",
+      },
+    ],
+    steps: [
+      {
+        name: "Use the money broker license",
+        text: "Consumer and commercial lending to a North Dakota borrower use the money broker license, unless NDCC 13-04.1-02.1 exempts the lender.",
+      },
+      {
+        name: "File on NMLS and pay $400 plus $400",
+        text: "Pay the $400 investigation fee and the $400 annual license fee. Add $50 for each registered branch. NMLS charges are extra.",
+      },
+      {
+        name: "File the $50,000 bond and show $25,000 net worth",
+        text: "Maintain a surety bond of at least $50,000 and net worth of at least $25,000.",
+      },
+      {
+        name: "Renew before the license expires",
+        text: "The Department's renewal window is November 1 through December 31. The statute says the license expires December 31 and the renewal is due 30 days before that date.",
+      },
+    ],
+  },
+  "louisiana/lending": {
+    lastVerified: "2026-12-03",
+    title: "Louisiana consumer lending license",
+    description:
+      "Louisiana consumer finance and consumer lending use the licensed lender consumer loan license. Commercial lending does not. Installment loans use it.",
+    h1: "Louisiana consumer lending license",
+    related: [
+      { href: "/directory/lending", anchor: "Consumer lending licenses by state" },
+      { href: "/states/tennessee/lending", anchor: "Tennessee consumer finance license" },
+      { href: "/states/north-dakota/lending", anchor: "North Dakota consumer lending license" },
+      { href: "/states/louisiana/money-transmitters", anchor: "Money transmitter license in Louisiana" },
+    ],
+    fee: {
+      value: "As of December 2026, the Office of Financial Institutions says the licensed lender application fee is $650, payable through NMLS, and the annual renewal fee is $500 per location, due by December 31. A renewal received after December 31 is assessed a $100 late fee per location. Louisiana Revised Statutes section 9:3561.1 sets the initial application, survey, and license fee at $650 and the annual renewal fee at $500, payable on or before December 31. The Office does not print an NMLS processing dollar amount.",
+      sources: [LA_FAQ, LA_FEE],
+    },
+    bond: {
+      value: "The Office says a licensed lender does not file a surety bond and does not have a minimum net worth requirement. It does require a bank letter showing $25,000 of unencumbered cash on deposit at application. That cash balance does not have to be maintained after the license is issued.",
+      sources: [LA_FAQ],
+    },
+    timeline: {
+      value: "If the application is complete at the start, the Office says normal licensure time is about 4 to 6 weeks. The applicant may not make consumer loans until the license is issued. Renewal is due by December 31. The Office says renewal applications are due no later than February 28. Section 9:3561.1 says the license lapses if the renewal fee and the late fee are not received before March 1.",
+      sources: [LA_FAQ, LA_FEE],
+    },
+    sections: [
+      {
+        heading: "Louisiana consumer lending license",
+        paragraphs: [
+          "The Office of Financial Institutions calls this a licensed lender license for a company or sole proprietorship that makes consumer loans from a location in Louisiana or from a location outside Louisiana. A consumer loan company uses this license. As of December 2026 the application fee is $650. Each location pays its own license fee.",
+          "An installment loan to a consumer for personal, family, or household purposes is a consumer loan under this license. The licensed lender FAQ does not list a separate installment loan license or a separate consumer finance license. Commercial, business, and agricultural credit is excluded from the Louisiana Consumer Credit Law, and the Office says that lending does not need this license.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is a Louisiana consumer lending license?",
+        a: "It is the licensed lender consumer loan license from the Office of Financial Institutions, filed on NMLS. As of December 2026 the application fee is $650 and the annual renewal is $500 per location.",
+      },
+      {
+        q: "Is there a Louisiana consumer finance license?",
+        a: "The Office does not publish a separate consumer finance license on the licensed lender page. Consumer finance lending to consumers uses the licensed lender consumer loan license.",
+      },
+      {
+        q: "What license does a Louisiana consumer loan company need?",
+        a: "The licensed lender consumer loan license. It is required for consumer lending from a Louisiana location or from an out-of-state location. Each location pays a separate license fee.",
+      },
+      {
+        q: "Is an installment loan a separate Louisiana license?",
+        a: "No. An installment loan for personal, family, or household purposes is a consumer loan under the licensed lender license. The licensed lender FAQ does not list a separate installment loan license.",
+      },
+      {
+        q: "Does commercial lending need a Louisiana consumer loan license?",
+        a: "No. The Office says credit for business, commercial, or agricultural purposes is excluded from the Louisiana Consumer Credit Law and licensure is not required.",
+      },
+      {
+        q: "Where is the consumer lender license listed by state?",
+        a: "This page is Louisiana. The consumer lending directory lists the license name and the agency for the other states. Louisiana's consumer lender license is the licensed lender consumer loan license.",
+      },
+    ],
+    steps: [
+      {
+        name: "Confirm the loan is a consumer loan",
+        text: "Consumer loans need the licensed lender license. Business, commercial, and agricultural credit does not.",
+      },
+      {
+        name: "File on NMLS and pay $650",
+        text: "Pay the $650 application fee through NMLS. Show a bank letter for $25,000 of unencumbered cash. There is no surety bond.",
+      },
+      {
+        name: "Wait for the license",
+        text: "The Office says a complete application normally takes about 4 to 6 weeks. Do not make consumer loans before the license is issued.",
+      },
+      {
+        name: "Renew by December 31",
+        text: "Pay $500 per location by December 31. A late renewal adds $100 per location. The statute says the license lapses if the renewal fee and late fee are not received before March 1.",
+      },
+    ],
+  },
 };
 
 const SEO_KEYS = [
@@ -867,6 +1372,12 @@ const SEO_KEYS = [
   "ohio/money-transmitters",
   "montana/money-transmitters",
   "texas/collection",
+  "florida/collection",
+  "georgia/collection",
+  "arkansas/collection",
+  "wyoming/money-transmitters",
+  "north-dakota/lending",
+  "louisiana/lending",
 ] as const;
 
 function assertRefreshCopy(key: string, item: VerifiedRequirement) {

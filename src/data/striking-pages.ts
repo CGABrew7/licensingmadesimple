@@ -3,6 +3,7 @@ import type { LicenseSlug } from "./license-types";
 import { getLicenseType } from "./license-types";
 import { getStateLicense } from "./state-licenses";
 import { getState } from "./states";
+import { getVerifiedRequirement } from "./verified-requirements";
 
 export interface TextLink {
   phrase: string;
@@ -113,7 +114,7 @@ const arkansas = expectAgency(
   "arkansas",
   "collection",
   "Arkansas State Board of Collection Agencies",
-  "https://asbca.arkansas.gov/",
+  "https://labor.arkansas.gov/licensing/arkansas-state-board-of-collection-agencies/",
 );
 const hawaii = expectAgency(
   "hawaii",
@@ -532,10 +533,10 @@ const pages: StrikingPage[] = [
   {
     state: "arkansas",
     type: "collection",
-    title: "Arkansas collection agency license and bond",
+    title: "Arkansas collection agency license",
     description:
-      "Arkansas collection agency license and bond. Third-party agencies file with the State Board of Collection Agencies, not the banking department.",
-    h1: "Arkansas collection agency license and bond",
+      "Arkansas collection agency license from the State Board of Collection Agencies. The license fee is $125 and the surety bond starts at $10,000.",
+    h1: "Arkansas collection agency license",
     whoHeading: "Who needs an Arkansas collection agency license",
     whereHeading: "Where to file the Arkansas collection license",
     placement: "after-who",
@@ -576,7 +577,7 @@ const pages: StrikingPage[] = [
     faqs: [
       {
         q: "Does Arkansas require a collection agency license bond?",
-        a: "Third-party collection agencies operating in Arkansas generally need a Collection Agency License from the Arkansas State Board of Collection Agencies. Cornerstone Licensing places any required bond when it files that application with the Board.",
+        a: "Yes. The bond is at least $10,000 for up to five collectors, at least $20,000 for six to 12 collectors, and at least $25,000 for more than 12 collectors. Each location needs its own license and bond. Cornerstone Licensing places any required bond when it files that application with the Board.",
       },
       {
         q: "Who needs an Arkansas debt collection license?",
@@ -604,10 +605,10 @@ const pages: StrikingPage[] = [
       textHref: COLLECTION_BONDS,
     },
     inbounds: [
-      { target: "directory", anchor: "Arkansas collection agency license and bond" },
+      { target: "directory", anchor: "Arkansas collection agency license" },
       { target: "multi-state", anchor: "collection agency license in Arkansas" },
       { target: "first-license", anchor: "Arkansas collection agency license" },
-      { target: "state", anchor: "Arkansas collection agency license and bond" },
+      { target: "state", anchor: "Arkansas collection agency license" },
     ],
   },
   {
@@ -1097,10 +1098,10 @@ const pages: StrikingPage[] = [
   {
     state: "georgia",
     type: "collection",
-    title: "No Georgia Collection Agency License",
+    title: "Georgia collection agency license",
     description:
-      "Georgia does not issue a state-level collection-agency license. Collectors contacting Georgia consumers still follow the FDCPA.",
-    h1: "No Georgia Collection Agency License",
+      "Georgia collection agency license: the Department of Banking and Finance does not regulate collection agencies or debt collectors. The FDCPA still applies.",
+    h1: "Georgia collection agency license",
     whoHeading: "Who needs this in Georgia",
     whereHeading: "Where to file",
     placement: "under-h1",
@@ -1108,17 +1109,27 @@ const pages: StrikingPage[] = [
     faqsInQuestions: true,
     paragraphs: [
       {
-        text: "Georgia does not issue a state-level collection-agency license. Third-party collectors that contact Georgia consumers still must follow the federal FDCPA and Georgia consumer-protection statutes. There is no collection-agency application to file with the Department of Banking and Finance. The agency named on this page is the Georgia Attorney General.",
-        links: [{ phrase: "Georgia Attorney General", href: georgiaCollection.agencyUrl }],
+        text: "Georgia does not issue a collection agency license. As of December 2026, the Department of Banking and Finance states that it does not regulate collection agencies, debt collectors, or other entities or individuals collecting debts. Third-party collectors that contact Georgia consumers still follow the FDCPA. There is no collection agency application to file. The agency named on this page is the Georgia Attorney General.",
+        links: [
+          { phrase: "Department of Banking and Finance", href: "https://dbf.georgia.gov/debt-collection" },
+          { phrase: "Georgia Attorney General", href: georgiaCollection.agencyUrl },
+        ],
       },
     ],
     faqs: [
       {
         q: "Does Georgia issue a collection agency license?",
-        a: "Georgia does not issue a state-level collection-agency license. Third-party collectors that contact Georgia consumers still must follow the federal FDCPA and Georgia consumer-protection statutes.",
+        a: "No. As of December 2026, the Department of Banking and Finance states that it does not regulate collection agencies, debt collectors, or other entities or individuals collecting debts. Collectors who contact Georgia consumers still follow the FDCPA.",
+      },
+      {
+        q: "How do I check the licensing status of a collection company in Georgia?",
+        a: "There is no statewide collection agency license record to check. The Department of Banking and Finance does not regulate collection agencies. A complaint about a collector who is not an attorney can go to the Georgia Attorney General. This page does not state whether a named company is licensed.",
       },
     ],
-    inbounds: [{ target: "state", anchor: "No Georgia Collection Agency License" }],
+    inbounds: [
+      { target: "directory", anchor: "Georgia collection agency license" },
+      { target: "state", anchor: "Georgia collection agency license" },
+    ],
   },
 ];
 
@@ -1158,7 +1169,10 @@ const specifiedShortDescriptions = new Set([
 for (const page of pages) {
   if (!getState(page.state)) throw new Error(`Missing state route for ${page.state}`);
   const chart = getChartEntry(page.state, page.type);
-  const allowedMoney = `${chart?.fee?.value ?? ""} ${chart?.bond?.value ?? ""}`;
+  const verified = getVerifiedRequirement(page.state, page.type);
+  const allowedMoney = [chart?.fee?.value, chart?.bond?.value, verified?.fee.value, verified?.bond.value, verified?.timeline.value]
+    .filter(Boolean)
+    .join(" ");
   assertClean(`${page.state} title`, page.title, allowedMoney);
   assertClean(`${page.state} description`, page.description, allowedMoney);
   assertClean(`${page.state} h1`, page.h1, allowedMoney);
