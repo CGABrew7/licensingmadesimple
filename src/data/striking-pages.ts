@@ -4,7 +4,7 @@ import { getLicenseType } from "./license-types";
 import { getStateLicense } from "./state-licenses";
 import { getState } from "./states";
 import { getVerifiedRequirement } from "./verified-requirements";
-import { buildLicensePage } from "../lib/license-page";
+import { buildLicensePage, formatVerifiedDate } from "../lib/license-page";
 
 export interface TextLink {
   phrase: string;
@@ -1172,8 +1172,7 @@ const pages: StrikingPage[] = [
     state: "florida",
     type: "collection",
     title: "Florida Consumer Collection Agency Registration",
-    description:
-      "Florida consumer collection agency registration, filed with the Office of Financial Regulation. Fee and bond cells say varies, see the regulator.",
+    description: `Florida consumer collection agency registration, filed with the Office of Financial Regulation. Fee, bond, and timeline last verified ${formatVerifiedDate(getVerifiedRequirement("florida", "collection")?.lastVerified ?? "")}.`,
     h1: "Florida Consumer Collection Agency Registration",
     whoHeading: "Who needs this in Florida",
     whereHeading: "Where to file",
@@ -1182,14 +1181,14 @@ const pages: StrikingPage[] = [
     faqsInQuestions: true,
     paragraphs: [
       {
-        text: `The Florida filing on this page is the Consumer Collection Agency Registration. A business that collects consumer debts in Florida must register with the ${floridaCollection.agencyName} as a consumer collection agency before it does business, unless an exemption in Fla. Stat. 559.553(3) applies. An out-of-state collector that only contacts Florida debtors from outside Florida is exempt unless it solicits accounts from creditors with a Florida office. Register through OFR's online REAL system. Fee, bond, and timeline say varies, see the regulator. This page last verified that table on October 13, 2026.`,
+        text: `The Florida filing on this page is the Consumer Collection Agency Registration. A business that collects consumer debts in Florida must register with the ${floridaCollection.agencyName} as a consumer collection agency before it does business, unless an exemption in Fla. Stat. 559.553(3) applies. An out-of-state collector that only contacts Florida debtors from outside Florida is exempt unless it solicits accounts from creditors with a Florida office. Register through OFR's online REAL system.`,
         links: [{ phrase: floridaCollection.agencyName, href: floridaCollection.agencyUrl }],
       },
     ],
     faqs: [
       {
         q: "What is Florida consumer collection agency registration?",
-        a: `It is the collection filing on this page. Businesses that collect consumer debts from Florida residents generally must register with the ${floridaCollection.agencyName}. Fee, bond, and timeline say varies, see the regulator. This page last verified that table on October 13, 2026.`,
+        a: `It is the collection filing on this page. Businesses that collect consumer debts from Florida residents generally must register with the ${floridaCollection.agencyName}.`,
       },
     ],
     inbounds: [],
@@ -1464,7 +1463,7 @@ if (arkansasNmls) throw new Error("Arkansas collection must not be linked as an 
 
 const VARIES_CELL = "Varies, see regulator";
 const datedLicenseTables: [string, LicenseSlug, string][] = [
-  ["florida", "collection", "October 13, 2026"],
+  ["florida", "collection", ""],
   ["tennessee", "collection", "October 13, 2026"],
   ["new-york", "lending", "December 1, 2026"],
   ["missouri", "lending", "December 1, 2026"],
@@ -1479,12 +1478,20 @@ for (const [state, type, expectedDate] of datedLicenseTables) {
   const model = buildLicensePage(stateRecord, typeRecord, record(state, type));
   const striking = pages.find((page) => page.state === state && page.type === type);
   if (!striking) throw new Error(`Missing striking page for ${state} ${type}`);
+  const verified = state === "florida" && type === "collection" ? getVerifiedRequirement(state, type) : undefined;
+  if (state === "florida" && type === "collection" && !verified) {
+    throw new Error("Missing verified requirement for florida collection");
+  }
   for (const [label, cell] of [
     ["fee", model.fee],
     ["bond", model.bond],
     ["timeline", model.timeline],
   ] as const) {
-    if (cell.value !== VARIES_CELL) {
+    if (verified) {
+      if (cell.value !== verified[label].value) {
+        throw new Error(`${state} ${type} ${label} cell does not match the verified requirement`);
+      }
+    } else if (cell.value !== VARIES_CELL) {
       throw new Error(`${state} ${type} ${label} cell is not varies`);
     }
   }
@@ -1495,7 +1502,7 @@ for (const [state, type, expectedDate] of datedLicenseTables) {
     }
   }
   const whoNeeds = model.faqs.find((item) => item.q.startsWith("Who needs "));
-  if (!whoNeeds) throw new Error(`${state} ${type} is missing its who-needs question`);
+  if (!whoNeeds && !verified?.faqs.length) throw new Error(`${state} ${type} is missing its who-needs question`);
   const copy = [
     striking.title,
     striking.description,
@@ -1506,7 +1513,11 @@ for (const [state, type, expectedDate] of datedLicenseTables) {
   if ((state === "new-york" || state === "missouri") && /consumer lender/i.test(copy)) {
     throw new Error(`${state} ${type} adds the phrase consumer lender`);
   }
-  if (model.lastVerifiedLabel !== expectedDate) {
+  if (verified) {
+    if (model.lastVerified !== verified.lastVerified) {
+      throw new Error(`${state} ${type} last verified date does not match the verified requirement`);
+    }
+  } else if (model.lastVerifiedLabel !== expectedDate) {
     throw new Error(`${state} ${type} last verified label is no longer ${expectedDate}`);
   }
 }
