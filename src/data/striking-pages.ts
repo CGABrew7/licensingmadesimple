@@ -1188,7 +1188,7 @@ const pages: StrikingPage[] = [
     faqs: [
       {
         q: "What is Florida consumer collection agency registration?",
-        a: `It is the collection filing on this page. Businesses that collect consumer debts from Florida residents generally must register with the ${floridaCollection.agencyName}.`,
+        a: `It is the collection filing on this page. Businesses that collect consumer debts from Florida residents generally must register with the ${floridaCollection.agencyName}. The nonrefundable application fee is $200.`,
       },
     ],
     inbounds: [],

@@ -968,7 +968,7 @@ export const verifiedRequirements: Partial<Record<`${string}/${LicenseSlug}`, Ve
     },
     sections: [
       {
-        heading: "Florida collection agency license",
+        heading: "Florida Consumer Collection Agency Registration",
         paragraphs: [
           "Florida calls this credential a consumer collection agency registration, not a separate license title. Section 559.553 says a person may not act as a consumer collection agency in Florida without registering and keeping that registration. The Office of Financial Regulation, Division of Consumer Finance, takes the filing. As of December 2026 the registration is filed in the Office REAL system, not on NMLS.",
           "The Office page says the registration covers collecting consumer debts asserted to be owed to another person, including a third-party collector. A registered consumer collection agency may also collect third-party commercial debts when less than half of its collection revenue comes from commercial claims.",
@@ -982,10 +982,6 @@ export const verifiedRequirements: Partial<Record<`${string}/${LicenseSlug}`, Ve
       },
     ],
     faqs: [
-      {
-        q: "What is a Florida collection agency license?",
-        a: "It is the consumer collection agency registration under Florida Statutes section 559.555. As of December 2026 a person who acts as a consumer collection agency must register with the Office of Financial Regulation. The nonrefundable application fee is $200.",
-      },
       {
         q: "How much does a Florida collection agency registration cost?",
         a: "The application fee is $200 and is not prorated. The renewal fee equals the registration fee, so it is also $200. Fingerprint costs for each control person are extra, and section 559.555 does not print that dollar amount.",

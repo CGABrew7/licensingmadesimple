@@ -164,8 +164,8 @@ const collection: Record<string, StateLicenseFact> = {
     agencyName: "Florida Office of Financial Regulation",
     agencyUrl: "https://flofr.gov/",
     filing: "state-portal",
-    whoNeeds: "A person who acts as a consumer collection agency in Florida must hold a consumer collection agency registration from the Office of Financial Regulation. Florida uses that registration, not a separate collection agency license title. An original creditor is outside the registration. A business that collects consumer debts in Florida must register with OFR as a consumer collection agency before it does business, unless an exemption in Fla. Stat. 559.553(3) applies. An out-of-state collector that only contacts Florida debtors from outside Florida is exempt unless it solicits accounts from creditors with a Florida office.",
-    path: "Register with the Office of Financial Regulation through its online REAL system. File the registration through the Office of Financial Regulation REAL system. A consumer finance license or a mortgage license does not replace it.",
+    whoNeeds: "A person who acts as a consumer collection agency in Florida must hold a consumer collection agency registration from the Office of Financial Regulation before doing business, unless an exemption in Fla. Stat. 559.553(3) applies. Florida uses that registration, not a separate collection agency license title. An original creditor is outside the registration. An out-of-state collector that only contacts Florida debtors from outside Florida is exempt unless it solicits accounts from creditors with a Florida office.",
+    path: "Register with the Office of Financial Regulation through its online REAL system. A consumer finance license or a mortgage license does not replace it.",
     extraSources: [
       { label: "Florida Office of Financial Regulation, consumer collection agencies", url: "https://flofr.gov/divisions-offices/division-of-consumer-finance/consumer-collection-agencies" },
       FDCPA,
