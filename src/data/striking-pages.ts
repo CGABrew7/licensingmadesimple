@@ -4,6 +4,7 @@ import { getLicenseType } from "./license-types";
 import { getStateLicense } from "./state-licenses";
 import { getState } from "./states";
 import { getVerifiedRequirement } from "./verified-requirements";
+import { buildLicensePage, formatVerifiedDate } from "../lib/license-page";
 
 export interface TextLink {
   phrase: string;
@@ -242,6 +243,42 @@ const georgiaCollection = citedAgency(
 if (georgiaCollection.required !== false) {
   throw new Error("Georgia collection is no longer recorded as not required");
 }
+const floridaCollection = citedAgency(
+  "florida",
+  "collection",
+  "Florida Office of Financial Regulation",
+  "https://flofr.gov/",
+);
+const newYorkLending = citedAgency(
+  "new-york",
+  "lending",
+  "New York State Department of Financial Services",
+  "https://www.dfs.ny.gov/",
+);
+const tennesseeCollection = citedAgency(
+  "tennessee",
+  "collection",
+  "Tennessee Collection Service Board",
+  "https://www.tn.gov/commerce/regboards/collections.html",
+);
+const missouriLending = citedAgency(
+  "missouri",
+  "lending",
+  "Missouri Division of Finance",
+  "https://finance.mo.gov/",
+);
+const alabamaCollection = citedAgency(
+  "alabama",
+  "collection",
+  "Alabama Department of Revenue",
+  "https://www.revenue.alabama.gov/wp-content/uploads/2022/12/Handbook-of-Privilege-Store-Licenses.pdf",
+);
+const rhodeIslandCollection = citedAgency(
+  "rhode-island",
+  "collection",
+  "Rhode Island Department of Business Regulation",
+  "https://dbr.ri.gov/banking-securities-and-charitable-organizations/banking/all-other-licensees",
+);
 
 function bondCloser(lawPhrase: string, lawHref: string): CopyBlock {
   return {
@@ -1131,6 +1168,165 @@ const pages: StrikingPage[] = [
       { target: "state", anchor: "Georgia collection agency license" },
     ],
   },
+  {
+    state: "florida",
+    type: "collection",
+    title: "Florida Consumer Collection Agency Registration",
+    description: `Florida consumer collection agency registration, filed with the Office of Financial Regulation. Fee, bond, and timeline last verified ${formatVerifiedDate(getVerifiedRequirement("florida", "collection")?.lastVerified ?? "")}.`,
+    h1: "Florida Consumer Collection Agency Registration",
+    whoHeading: "Who needs this in Florida",
+    whereHeading: "Where to file",
+    placement: "under-h1",
+    sectionHeading: "Florida Consumer Collection Agency Registration",
+    faqsInQuestions: true,
+    paragraphs: [
+      {
+        text: `The Florida filing on this page is the Consumer Collection Agency Registration. A business that collects consumer debts in Florida must register with the ${floridaCollection.agencyName} as a consumer collection agency before it does business, unless an exemption in Fla. Stat. 559.553(3) applies. An out-of-state collector that only contacts Florida debtors from outside Florida is exempt unless it solicits accounts from creditors with a Florida office. Register through OFR's online REAL system.`,
+        links: [{ phrase: floridaCollection.agencyName, href: floridaCollection.agencyUrl }],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is Florida consumer collection agency registration?",
+        a: `It is the collection filing on this page. Businesses that collect consumer debts from Florida residents generally must register with the ${floridaCollection.agencyName}. The nonrefundable application fee is $200.`,
+      },
+    ],
+    inbounds: [],
+  },
+  {
+    state: "new-york",
+    type: "lending",
+    title: "New York Licensed Lender License",
+    description:
+      "New York Licensed Lender license from DFS, needed for personal loans of $25,000 or less above 16 percent a year (Banking Law 340 and 14-a). File on NMLS.",
+    h1: "New York Licensed Lender License",
+    whoHeading: "Who needs this in New York",
+    whereHeading: "Where to file",
+    placement: "under-h1",
+    sectionHeading: "New York Licensed Lender License",
+    faqsInQuestions: true,
+    paragraphs: [
+      {
+        text: `The New York license on this page is the Licensed Lender authority from the ${newYorkLending.agencyName}. Banking Law Section 340 requires it before a company makes loans of $25,000 or less to an individual for personal, family, household, or investment purposes at a rate above what an unlicensed lender may charge, and Banking Law Section 14-a sets that rate at 16 percent a year. Other products (sales finance, budget planners, commercial finance disclosure) have their own DFS categories. DFS manages the Licensed Lender license on NMLS. Fee, bond, and timeline say varies, see the regulator.`,
+        links: [
+          { phrase: newYorkLending.agencyName, href: newYorkLending.agencyUrl },
+          { phrase: "Banking Law Section 340", href: "https://www.dfs.ny.gov/apps_and_licensing/licensed_lenders" },
+          { phrase: "Banking Law Section 14-a", href: "https://www.nysenate.gov/legislation/laws/BNK/14-A" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the New York licensed lender license?",
+        a: `It is the Licensed Lender authority from the ${newYorkLending.agencyName}. Banking Law Section 340 requires it for loans of $25,000 or less to an individual for personal, family, household, or investment purposes at a rate above what an unlicensed lender may charge, which Banking Law Section 14-a sets at 16 percent a year. File on NMLS. Fee, bond, and timeline say varies, see the regulator.`,
+      },
+    ],
+    inbounds: [],
+  },
+  {
+    state: "tennessee",
+    type: "collection",
+    title: "Tennessee Collection Service License",
+    description:
+      "Tennessee collection service license from the Collection Service Board. Fee and bond cells say varies. Table checked October 13, 2026.",
+    h1: "Tennessee Collection Service License",
+    whoHeading: "Who needs this in Tennessee",
+    whereHeading: "Where to file",
+    placement: "under-h1",
+    sectionHeading: "Tennessee Collection Service License",
+    faqsInQuestions: true,
+    paragraphs: [
+      {
+        text: `The Tennessee collection service license is the Collection Service License from the ${tennesseeCollection.agencyName}. Businesses that collect claims for others in Tennessee generally need it. Apply to the Collection Service Board under Commerce and Insurance. A TDFI mortgage or lender license does not replace this board license. Fee, bond, and timeline say varies, see the regulator. This page last verified that table on October 13, 2026.`,
+        links: [{ phrase: tennesseeCollection.agencyName, href: tennesseeCollection.agencyUrl }],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the Tennessee collection service license?",
+        a: `It is the Collection Service License from the ${tennesseeCollection.agencyName}. Businesses that collect claims for others in Tennessee generally need it. Apply to that board under Commerce and Insurance. Fee, bond, and timeline say varies, see the regulator. This page last verified that table on October 13, 2026.`,
+      },
+    ],
+    inbounds: [],
+  },
+  {
+    state: "missouri",
+    type: "lending",
+    title: "Missouri Consumer-Installment License Bond",
+    description:
+      "Missouri consumer-installment / small-loan license. The bond cell says varies, see the regulator. File with the Division of Finance.",
+    h1: "Missouri Consumer-Installment License Bond",
+    whoHeading: "Who needs this in Missouri",
+    whereHeading: "Where to file",
+    placement: "under-h1",
+    sectionHeading: "Missouri Consumer-Installment License Bond",
+    faqsInQuestions: true,
+    paragraphs: [
+      {
+        text: `The Missouri consumer-installment license bond is the bond on the consumer-installment / small-loan license. That cell says varies, see the regulator. A consumer installment lender needs a license from the ${missouriLending.agencyName} under Section 408.510 RSMo, and the Division's consumer installment lender page lists a Bond Form and a Letter of Credit Form. Apply through the Division of Finance.`,
+        links: [{ phrase: missouriLending.agencyName, href: missouriLending.agencyUrl }],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the Missouri consumer-installment license bond?",
+        a: `The bond cell on this page says varies, see the regulator. The license is the consumer-installment / small-loan license from the ${missouriLending.agencyName}. Apply through the Division of Finance.`,
+      },
+    ],
+    inbounds: [],
+  },
+  {
+    state: "alabama",
+    type: "collection",
+    title: "Alabama Collection Agency Privilege License",
+    description:
+      "Alabama collection agency privilege license under Ala. Code 40-12-80, sold by the county probate judge. Not an NMLS filing. Fee cell says varies.",
+    h1: "Alabama Collection Agency Privilege License",
+    whoHeading: "Who needs this in Alabama",
+    whereHeading: "Where to file",
+    placement: "under-h1",
+    sectionHeading: "Alabama Collection Agency Privilege License",
+    faqsInQuestions: true,
+    paragraphs: [
+      {
+        text: `The Alabama filing on this page is the collection agency privilege license under Ala. Code 40-12-80, described in the ${alabamaCollection.agencyName} privilege license handbook. A collection agency that employs agents in Alabama to solicit claims for collection pays it for each place of business. The handbook says an out-of-state agency that collects only by letter or phone and has no agents in Alabama does not need it. Buy it from the county probate judge or license commissioner. It is not an NMLS filing. Fee, bond, and timeline say varies, see the regulator.`,
+        links: [{ phrase: alabamaCollection.agencyName, href: alabamaCollection.agencyUrl }],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the Alabama collection agency privilege license?",
+        a: `It is the privilege license under Ala. Code 40-12-80 that the ${alabamaCollection.agencyName} handbook covers. A collection agency that employs agents in Alabama to solicit claims for collection pays it for each place of business, bought from the county probate judge or license commissioner. It is not an NMLS filing. Fee, bond, and timeline say varies, see the regulator.`,
+      },
+    ],
+    inbounds: [],
+  },
+  {
+    state: "rhode-island",
+    type: "collection",
+    title: "Rhode Island Debt Collector Registration",
+    description:
+      "Rhode Island debt collector registration with the Department of Business Regulation, filed through NMLS. Fee and bond cells say varies.",
+    h1: "Rhode Island Debt Collector Registration",
+    whoHeading: "Who needs this in Rhode Island",
+    whereHeading: "Where to file",
+    placement: "under-h1",
+    sectionHeading: "Rhode Island Debt Collector Registration",
+    faqsInQuestions: true,
+    paragraphs: [
+      {
+        text: `The Rhode Island filing on this page is the Debt Collector Registration with the ${rhodeIslandCollection.agencyName}. A debt collector must register before collecting in Rhode Island (R.I. Gen. Laws 19-14.9-12). An out-of-state collector is exempt when it collects for an out-of-state creditor on a debt incurred out of state and only uses phone, fax, or mail. DBR lists Debt Collector Registration among the filings that must go through NMLS. Fee, bond, and timeline say varies, see the regulator.`,
+        links: [{ phrase: rhodeIslandCollection.agencyName, href: rhodeIslandCollection.agencyUrl }],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is Rhode Island debt collector registration?",
+        a: `It is the Debt Collector Registration with the ${rhodeIslandCollection.agencyName}. A debt collector must register before collecting in Rhode Island (R.I. Gen. Laws 19-14.9-12), and the filing goes through NMLS. Fee, bond, and timeline say varies, see the regulator.`,
+      },
+    ],
+    inbounds: [],
+  },
 ];
 
 function assertClean(label: string, value: string, allowedMoney = "") {
@@ -1164,15 +1360,27 @@ const specifiedShortDescriptions = new Set([
   "maine/collection",
   "north-carolina/collection",
   "georgia/collection",
+  "tennessee/collection",
+  "missouri/lending",
+  "alabama/collection",
+  "rhode-island/collection",
 ]);
 
 for (const page of pages) {
   if (!getState(page.state)) throw new Error(`Missing state route for ${page.state}`);
   const chart = getChartEntry(page.state, page.type);
+  const onPage = record(page.state, page.type);
+  const onPageText = `${onPage.licenseName} ${onPage.whoNeeds} ${onPage.path} ${onPage.notes.join(" ")}`;
   const verified = getVerifiedRequirement(page.state, page.type);
-  const allowedMoney = [chart?.fee?.value, chart?.bond?.value, verified?.fee.value, verified?.bond.value, verified?.timeline.value]
+  let allowedMoney = [chart?.fee?.value, chart?.bond?.value, verified?.fee.value, verified?.bond.value, verified?.timeline.value]
     .filter(Boolean)
     .join(" ");
+  if (page.state === "new-york" && page.type === "lending") {
+    if (!onPageText.includes("$25,000") || !onPageText.includes("16 percent")) {
+      throw new Error("New York lending record no longer states the $25,000 and 16 percent trigger");
+    }
+    allowedMoney = `${allowedMoney} ${onPageText}`;
+  }
   assertClean(`${page.state} title`, page.title, allowedMoney);
   assertClean(`${page.state} description`, page.description, allowedMoney);
   assertClean(`${page.state} h1`, page.h1, allowedMoney);
@@ -1252,6 +1460,67 @@ for (const page of pages) {
 
 const arkansasNmls = pages.find((page) => page.state === "arkansas")?.inbounds.some((item) => item.target === "nmls");
 if (arkansasNmls) throw new Error("Arkansas collection must not be linked as an NMLS filing");
+
+const VARIES_CELL = "Varies, see regulator";
+const datedLicenseTables: [string, LicenseSlug, string][] = [
+  ["florida", "collection", ""],
+  ["tennessee", "collection", "October 13, 2026"],
+  ["new-york", "lending", "December 1, 2026"],
+  ["missouri", "lending", "December 1, 2026"],
+  ["alabama", "collection", "December 1, 2026"],
+  ["rhode-island", "collection", "December 1, 2026"],
+];
+
+for (const [state, type, expectedDate] of datedLicenseTables) {
+  const stateRecord = getState(state);
+  const typeRecord = getLicenseType(type);
+  if (!stateRecord || !typeRecord) throw new Error(`Missing route for ${state} ${type}`);
+  const model = buildLicensePage(stateRecord, typeRecord, record(state, type));
+  const striking = pages.find((page) => page.state === state && page.type === type);
+  if (!striking) throw new Error(`Missing striking page for ${state} ${type}`);
+  const verified = state === "florida" && type === "collection" ? getVerifiedRequirement(state, type) : undefined;
+  if (state === "florida" && type === "collection" && !verified) {
+    throw new Error("Missing verified requirement for florida collection");
+  }
+  for (const [label, cell] of [
+    ["fee", model.fee],
+    ["bond", model.bond],
+    ["timeline", model.timeline],
+  ] as const) {
+    if (verified) {
+      if (cell.value !== verified[label].value) {
+        throw new Error(`${state} ${type} ${label} cell does not match the verified requirement`);
+      }
+    } else if (cell.value !== VARIES_CELL) {
+      throw new Error(`${state} ${type} ${label} cell is not varies`);
+    }
+  }
+  if (!striking.faqsInQuestions) throw new Error(`${state} ${type} FAQ is separate from the existing questions`);
+  for (const item of striking.faqs) {
+    if (model.faqs.some((existing) => existing.q === item.q)) {
+      throw new Error(`${state} ${type} repeats an existing question: ${item.q}`);
+    }
+  }
+  const whoNeeds = model.faqs.find((item) => item.q.startsWith("Who needs "));
+  if (!whoNeeds && !verified?.faqs.length) throw new Error(`${state} ${type} is missing its who-needs question`);
+  const copy = [
+    striking.title,
+    striking.description,
+    striking.h1,
+    ...striking.paragraphs.map((block) => block.text),
+    ...striking.faqs.flatMap((item) => [item.q, item.a]),
+  ].join(" ");
+  if ((state === "new-york" || state === "missouri") && /consumer lender/i.test(copy)) {
+    throw new Error(`${state} ${type} adds the phrase consumer lender`);
+  }
+  if (verified) {
+    if (model.lastVerified !== verified.lastVerified) {
+      throw new Error(`${state} ${type} last verified date does not match the verified requirement`);
+    }
+  } else if (model.lastVerifiedLabel !== expectedDate) {
+    throw new Error(`${state} ${type} last verified label is no longer ${expectedDate}`);
+  }
+}
 
 export function getStrikingPage(state: string, type: string): StrikingPage | undefined {
   return pages.find((page) => page.state === state && page.type === type);

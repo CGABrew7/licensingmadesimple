@@ -22,9 +22,9 @@ export const states: StateRecord[] = [
     regulators: [
       { name: "State Banking Department of Alabama", url: "https://www.banking.alabama.gov/", role: "Non-depository financial licenses, including mortgage and consumer finance" },
       { name: "Alabama Securities Commission", url: "https://asc.alabama.gov/", role: "Money transmitter license" },
-      { name: "Alabama Collection Service Board", url: "https://www.revenue.alabama.gov/", role: "Collection service licenses" },
+      { name: "Alabama Department of Revenue", url: "https://www.revenue.alabama.gov/wp-content/uploads/2022/12/Handbook-of-Privilege-Store-Licenses.pdf", role: "Collection agency privilege license" },
     ],
-    notes: "Alabama splits collection-service licensing onto a dedicated board. Mortgage and consumer-finance filings go to the Banking Department. The NMLS chart places the money transmitter license at the Securities Commission.",
+    notes: "Alabama collection agencies pay a Department of Revenue privilege license, bought from the county probate judge or license commissioner. Mortgage and consumer-finance filings go to the Banking Department. The NMLS chart places the money transmitter license at the Securities Commission.",
   },
   {
     slug: "alaska",
