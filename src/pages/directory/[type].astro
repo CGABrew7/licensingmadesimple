@@ -18,6 +18,10 @@ import {
 import { faqPageSchema, inboundLinks } from "../../data/striking-pages";
 import { directoryTypeUpdated } from "../../lib/editorial";
 import {
+  MONEY_TRANSMITTER_CHECKED_LABEL,
+  moneyTransmitterLicenseRows,
+} from "../../data/money-transmitter-license-table";
+import {
   comboPath,
   coreLicenseTypes,
   filingLabel,
@@ -72,6 +76,9 @@ const tableLeadLinks = hub?.slug === "money-transmitters"
             {hub.jumps.map((jump) => (
               <a href={jump.href}>{jump.label}</a>
             ))}
+            {hub.slug === "money-transmitters" && (
+              <a href="#license-table">License required table</a>
+            )}
           </div>
         </>
       ) : lending ? (
@@ -122,6 +129,54 @@ const tableLeadLinks = hub?.slug === "money-transmitters"
       )}
     </div>
   </section>
+
+  {hub?.slug === "money-transmitters" && (
+    <section class="section" id="license-table">
+      <div class="container">
+        <h2 class="section-title">Money transmitter license required, by state</h2>
+        <p class="section-sub">
+          License required is yes or no from the statute or regulator page linked in that row, and checked is the date that page was read. A blank cell was not verified.
+        </p>
+        <div class="req-wrap mtl-wrap">
+          <table class="req-table mtl-req">
+            <thead>
+              <tr>
+                <th scope="col">State</th>
+                <th scope="col">License required</th>
+                <th scope="col">Statute</th>
+                <th scope="col">Regulator</th>
+                <th scope="col">Checked</th>
+              </tr>
+            </thead>
+            <tbody>
+              {moneyTransmitterLicenseRows.map((row) => {
+                const state = getState(row.stateSlug)!;
+                return (
+                  <tr>
+                    <th scope="row"><a href={`/states/${state.slug}/money-transmitters`}>{state.name}</a></th>
+                    <td data-label="License required">{row.required}</td>
+                    <td data-label="Statute">
+                      {row.statute && (
+                        <a href={row.statute.url} target="_blank" rel="noopener">{row.statute.citation}</a>
+                      )}
+                    </td>
+                    <td data-label="Regulator">
+                      {row.regulator && (
+                        <a href={row.regulator.url} target="_blank" rel="noopener">{row.regulator.name}</a>
+                      )}
+                    </td>
+                    <td data-label="Checked">
+                      {row.checked && <time datetime={row.checked}>{MONEY_TRANSMITTER_CHECKED_LABEL}</time>}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  )}
 
   {hub ? (
     <section class="section">
