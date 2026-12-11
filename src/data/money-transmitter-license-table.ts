@@ -252,7 +252,7 @@ export const moneyTransmitterLicenseRows: MoneyTransmitterLicenseRow[] = [
       url: "https://codes.ohio.gov/ohio-revised-code/section-1315.02",
     },
     {
-      name: "Money Transmitter Resources",
+      name: "Ohio Division of Financial Institutions",
       url: "https://com.ohio.gov/divisions-and-programs/financial-institutions/money-transmitters/guides-and-resources/money-transmitter-resources",
     },
   ),
@@ -327,7 +327,7 @@ export const moneyTransmitterLicenseRows: MoneyTransmitterLicenseRow[] = [
       url: "https://app.leg.wa.gov/RCW/default.aspx?cite=19.230.030",
     },
     {
-      name: "Money Transmitters and Currency Exchangers",
+      name: "Washington State Department of Financial Institutions",
       url: "https://dfi.wa.gov/money-services",
     },
   ),
