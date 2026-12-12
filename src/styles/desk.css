@@ -1020,7 +1020,32 @@ body:has(.hp) .footer a:focus-visible {
   margin-left: 0;
   margin-right: 0;
 }
-.hp :is(#online-loans, #who-needs, #where, #states, #faq) { scroll-margin-top: 80px; }
+.hp :is(#online-loans, #who-needs, #where, #states, #license-table, #faq) { scroll-margin-top: 80px; }
+.hp .mtl-wrap { overflow-x: auto; }
+.hp .mtl-req { width: 100%; }
+.hp .mtl-req a {
+  font-weight: 600;
+  color: var(--h-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.hp .mtl-req a:hover { color: var(--h-accent); }
+.hp .mtl-req th,
+.hp .mtl-req td { overflow-wrap: anywhere; }
+@media (min-width: 641px) {
+  .hp .mtl-req td:last-child { white-space: nowrap; }
+}
+@media (max-width: 640px) {
+  .hp .mtl-req td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    font-size: var(--t-small);
+    font-weight: 500;
+    color: var(--h-soft);
+  }
+}
 .hp .page-hero .answer-table { margin-top: 22px; max-width: none; }
 .hp .page-hero .answer-table .lms-subhead { margin: 0 0 12px; }
 .hp .answer-notes { margin-top: 18px; }
