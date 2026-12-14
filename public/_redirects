@@ -1,0 +1,2 @@
+# /llms.txt is a file. The slashed URL 404s, so send it to the file.
+/llms.txt/ /llms.txt 301
