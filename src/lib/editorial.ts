@@ -11,7 +11,7 @@ export const guideDates = {
 } as const;
 
 /** Last commit date of src/pages/directory/index.astro. */
-export const directoryIndexUpdated = "2026-10-16";
+export const directoryIndexUpdated = "2026-12-21";
 
 /** Last commit date of src/pages/states/[state].astro. */
 export const stateHubUpdated = "2026-10-17";
