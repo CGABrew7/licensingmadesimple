@@ -1,18 +1,52 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import '../styles/desk.css';
+
+const aboutUrl = 'https://licensingmadesimple.com/about/';
+const faqs = [
+  { q: 'Which licenses does LicensingMadeSimple cover?', a: 'LicensingMadeSimple covers collection and ARM, consumer and commercial lending, money transmitters, and mortgage, with shorter notes on insurance, contractors, and charitable solicitation.' },
+  { q: 'Which states does LicensingMadeSimple cover?', a: 'LicensingMadeSimple covers all 50 states and DC.' },
+  { q: 'What does each state page show?', a: 'Each core state page names the license, the agency, and the filing path, and it links the public source the page was written from.' },
+  { q: 'Where do the fee, bond, and timeline figures come from?', a: 'Each figure cites a state regulator, a statute, or the NMLS chart. If a figure could not be verified, the cell says Varies, see regulator and links the agency.' },
+  { q: 'Can an operator file the application without help?', a: 'Yes. You can apply yourself. If you want the application prepared and submitted, Cornerstone Licensing does that work.' },
+];
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  url: aboutUrl,
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
 ---
 
 <Layout
   title="About | LicensingMadeSimple"
   description="Why this directory exists: who needs the license, which agency takes the filing, and how Cornerstone Licensing handles the application."
+  jsonLd={faqJsonLd}
 >
   <div class="hp">
   <section class="page-hero">
     <div class="container">
       <p class="lms-kicker">About</p>
       <h1>About LicensingMadeSimple</h1>
+      <p class="lede about-opening">LicensingMadeSimple shows operators who needs collection, lending, money transmission, and mortgage licenses in the 50 states and DC, and which agency takes the filing.</p>
       <p class="lede">The directory exists so the filing desk is visible before the application starts.</p>
+    </div>
+  </section>
+
+  <section class="section" id="key-facts" aria-labelledby="key-facts-h">
+    <div class="container story">
+      <h2 id="key-facts-h">Key Facts</h2>
+      <div class="lms-table-wrap">
+        <table class="lms-table">
+          <tbody>
+            <tr><th scope="row">License types</th><td>Collection and ARM, consumer and commercial lending, money transmitters, and mortgage, with shorter notes on insurance, contractors, and charitable solicitation</td></tr>
+            <tr><th scope="row">Coverage</th><td>50 states and DC</td></tr>
+            <tr><th scope="row">State pages</th><td>Each core state page names the license, the agency, and the filing path, and links the public source the page was written from</td></tr>
+            <tr><th scope="row">Fee, bond, and timeline figures</th><td>Each figure cites a state regulator, a statute, or the NMLS chart</td></tr>
+            <tr><th scope="row">Filing</th><td>Operators can apply themselves, or have Cornerstone Licensing prepare and submit the application</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -57,6 +91,20 @@ import '../styles/desk.css';
       <p class="story-cta"><a href="/#wizard" class="hero-cta">Get Your Roadmap</a></p>
 
       <p class="lms-disclaimer">Fee, bond, and timeline cells on a state license page cite a state regulator, a statute, or the NMLS chart. If a figure could not be verified, the cell says Varies, see regulator and links the agency. This site does not reprint Cornerstone filing counts. Confirm the current checklist on the regulator site. This is not legal advice.</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="about-faq-h">
+    <div class="container story">
+      <h2 id="about-faq-h">Questions about LicensingMadeSimple</h2>
+      <div class="faq-list">
+        {faqs.map((faq) => (
+          <details class="faq-item">
+            <summary class="faq-q">{faq.q}<span class="faq-toggle">+</span></summary>
+            <div class="faq-a"><p>{faq.a}</p></div>
+          </details>
+        ))}
+      </div>
     </div>
   </section>
   </div>
